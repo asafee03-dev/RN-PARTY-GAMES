@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Dimensions, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BannerAd from '../../components/shared/BannerAd';
-import DrawCanvas from '../../components/draw/DrawCanvas';
+import DrawCanvas, { SHEET_ASPECT } from '../../components/draw/DrawCanvas';
 import Timer from '../../components/game/Timer';
 import RulesModal from '../../components/shared/RulesModal';
 import UnifiedTopBar from '../../components/shared/UnifiedTopBar';
@@ -1129,12 +1129,14 @@ export default function DrawRoomScreen({ navigation, route }) {
     room.players.some(p => p && p.name === currentPlayerName));
 
   // Drawer's turn: no scrolling. Word, timer and toolbar always stay on screen
-  // and the (square) canvas takes the space that is left.
+  // and the (3:4 portrait) sheet takes the space that is left. The rows around
+  // it keep a fixed size during the turn, so the sheet never resizes mid-turn.
   const drawerMode = !!(iAmDrawing && room.game_status === 'playing' && !room.show_round_summary);
-  const canvasSize = canvasArea.width > 0
-    ? Math.max(120, Math.floor(drawerMode
-      ? Math.min(canvasArea.width - FRAME_X, canvasArea.height - FRAME_Y)
-      : Math.min(canvasArea.width - FRAME_X, MAX_GUESSER_CANVAS)))
+  const canvasWidth = canvasArea.width > 0
+    ? Math.max(120, Math.floor(Math.min(
+      canvasArea.width - FRAME_X,
+      (drawerMode ? canvasArea.height - FRAME_Y : MAX_GUESSER_CANVAS_HEIGHT) / SHEET_ASPECT
+    )))
     : 0;
 
   return (
@@ -1258,7 +1260,7 @@ export default function DrawRoomScreen({ navigation, route }) {
               setCanvasArea((prev) => (prev.width === width && prev.height === height ? prev : { width, height }));
             }}
           >
-            {canvasSize > 0 ? (
+            {canvasWidth > 0 ? (
               <View style={[styles.canvasFrame, { borderColor: iAmDrawing ? theme.accent : colors.cardboardDeep }]}>
                 <DrawCanvas
                   strokes={localStrokes}
@@ -1267,7 +1269,7 @@ export default function DrawRoomScreen({ navigation, route }) {
                   color={selectedColor}
                   brushSize={brushSize}
                   toolType={toolType}
-                  size={canvasSize}
+                  width={canvasWidth}
                 />
               </View>
             ) : null}
@@ -1332,8 +1334,14 @@ export default function DrawRoomScreen({ navigation, route }) {
                 </View>
               </View>
 
-              {/* Crayon colors (pencil only): selected one gets a check mark, not just a ring */}
-              {toolType === 'pencil' && (
+              {/* Crayon colors (pencil only): selected one gets a check mark, not just a ring.
+                  With the eraser the row is hidden but keeps its space, so the sheet doesn't resize. */}
+              <View
+                style={toolType === 'pencil' ? null : styles.hiddenKeepSpace}
+                pointerEvents={toolType === 'pencil' ? 'auto' : 'none'}
+                accessibilityElementsHidden={toolType !== 'pencil'}
+                importantForAccessibility={toolType === 'pencil' ? 'auto' : 'no-hide-descendants'}
+              >
                 <ScrollView
                   horizontal
                   showsHorizontalScrollIndicator={false}
@@ -1360,7 +1368,7 @@ export default function DrawRoomScreen({ navigation, route }) {
                     );
                   })}
                 </ScrollView>
-              )}
+              </View>
 
             </Card>
           )}
@@ -1392,9 +1400,16 @@ export default function DrawRoomScreen({ navigation, route }) {
             </View>
           )}
 
-          {/* Drawer: latest guesses in one compact line (newest first) */}
-          {drawerMode && allGuesses.length > 0 && (
+          {/* Drawer: latest guesses in one compact line (newest first). The line is
+              always there (an invisible placeholder before the first guess), so the
+              sheet doesn't shrink when guesses arrive. */}
+          {drawerMode && (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.guessStrip}>
+              {allGuesses.length === 0 ? (
+                <View style={styles.hiddenKeepSpace} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  <Badge label=" " tone="neutral" />
+                </View>
+              ) : null}
               {[...allGuesses].reverse().map((guess, idx) => {
                 const isCorrect = room.current_word && guess.guess?.toLowerCase().trim() === room.current_word.toLowerCase().trim();
                 return (
@@ -1531,7 +1546,7 @@ export default function DrawRoomScreen({ navigation, route }) {
             {/* The drawing, scaled to fit the dialog */}
             <AppText variant="label" color={colors.inkSoft}>{S.draw.room.drawingTitle}</AppText>
             <View style={styles.summaryCanvasBox}>
-              <DrawCanvas strokes={summaryStrokes} canDraw={false} size={SUMMARY_CANVAS} />
+              <DrawCanvas strokes={summaryStrokes} canDraw={false} width={SUMMARY_CANVAS} />
             </View>
 
             <AppText variant="label" color={colors.inkSoft}>{S.draw.room.guessesSectionTitle}</AppText>
@@ -1659,11 +1674,11 @@ const MEDAL_COLORS = ['#E0A526', '#C9CED6', '#D49A62'];
 // Visual token colors for players (Draw players have no color field)
 const PLAYER_TOKEN_COLORS = ['#7A4FC2', '#2F6FB5', '#B83E33', '#3F7D3A', '#8A5A2B', '#22335C', '#B07E12', '#6B5443'];
 
-// Canvas sizes. Drawings are stored in device-independent units (see
-// DrawCanvas), so any size shows the whole drawing.
+// Canvas sizes (sheet widths; the sheet is 3:4 portrait). Drawings are stored
+// in device-independent units (see DrawCanvas), so any size shows the whole drawing.
 const WINDOW = Dimensions.get('window');
-const SUMMARY_CANVAS = Math.min(WINDOW.width - 96, 280);
-const MAX_GUESSER_CANVAS = Math.min(600, WINDOW.height * 0.6);
+const SUMMARY_CANVAS = Math.min(WINDOW.width - 96, 240);
+const MAX_GUESSER_CANVAS_HEIGHT = Math.min(800, WINDOW.height * 0.62);
 // canvasFrame padding + borders around the sheet
 const FRAME_X = 2 * (4 + 3);
 const FRAME_Y = 4 + 4 + 3 + 7;
@@ -1807,6 +1822,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 2,
     elevation: 2,
+  },
+  hiddenKeepSpace: {
+    opacity: 0,
   },
   crayonActive: {
     transform: [{ scale: 1.15 }],

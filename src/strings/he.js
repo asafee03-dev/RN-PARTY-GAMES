@@ -253,6 +253,7 @@ const he = {
       spymaster: 'מרגל',
       guesser: 'מנחש',
       theirTurn: 'התור שלהם',
+      yourTurn: 'התור שלך',
       teamWords: 'מילות הקבוצה',
     },
     clue: {

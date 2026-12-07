@@ -29,13 +29,15 @@ export default function TeamInfo({
     const t = getTeamStyle(color);
     const role = getPlayerRole(team);
     const name = color === 'red' ? S.codenames.teams.red : S.codenames.teams.blue;
+    // The team that is playing sees "your turn"; everyone else sees "their turn"
+    const turnLabel = role ? S.codenames.teams.yourTurn : S.codenames.teams.theirTurn;
 
     return (
       <View
         key={color}
         style={[styles.card, { borderColor: t.fill }, isCurrentTurn && { backgroundColor: t.tint, borderWidth: 3 }]}
         accessible
-        accessibilityLabel={[name, S.codenames.teams.wordsLeft(wordsLeft), isCurrentTurn && S.codenames.teams.theirTurn, role && S.codenames.teams[role]].filter(Boolean).join(', ')}
+        accessibilityLabel={[name, S.codenames.teams.wordsLeft(wordsLeft), isCurrentTurn && turnLabel, role && S.codenames.teams[role]].filter(Boolean).join(', ')}
       >
         <View style={[styles.header, { backgroundColor: t.fill }]}>
           <Icon name={t.icon} size={22} color={colors.white} />
@@ -52,7 +54,7 @@ export default function TeamInfo({
               {S.codenames.teams.wordsUnit}
             </AppText>
           </View>
-          {isCurrentTurn ? <Badge label={S.codenames.teams.theirTurn} icon="play" tone="neutral" /> : null}
+          {isCurrentTurn ? <Badge label={turnLabel} icon="play" tone="neutral" /> : null}
           {role ? (
             <Badge
               label={`${S.codenames.teams[role]} · ${S.codenames.teams.youAreHere}`}

@@ -4,7 +4,7 @@ import PlayModeDialog from '../../components/shared/PlayModeDialog';
 import { db } from '../../firebase';
 import { doc, getDoc, setDoc, query, collection, where, getDocs, Timestamp } from 'firebase/firestore';
 import storage from '../../utils/storage';
-import { S } from '../../strings';
+import { S, getLanguage } from '../../strings';
 import { GameEntryLayout } from '../../ui';
 import { generateUniqueRoomCode } from '../../utils/roomManagement';
 
@@ -84,6 +84,9 @@ export default function CodenamesHomeScreen({ navigation, route }) {
       const roomData = {
         room_code: newRoomCode,
         host_name: playerName,
+        // The room's language is the host's; everyone must use it to start
+        language: getLanguage(),
+        player_languages: { [playerName]: getLanguage() },
         game_mode: 'friends',
         // Two phones: one for the clue-givers, one for the guessers
         ...(twoPhones === true ? { play_mode: 'two_phones' } : {}),

@@ -12,7 +12,17 @@
  *    - without `_meta`: refresh when the doc count differs (one aggregate
  *      read), or when the saved copy is older than maxAgeMs.
  * 4. When offline or on errors, the saved copy is used.
+ *
+ * Languages: Hebrew content lives in `<Collection>`, other languages in
+ * `<Collection>_<lang>` (e.g. WordCard_en). Until a language's collection
+ * exists (missing, denied by the rules, or empty), getFor() falls back to the
+ * Hebrew one and remembers that for the session (a couple of reads at most).
  */
+
+export const BASE_CONTENT_LANGUAGE = 'he';
+
+export const contentCollectionFor = (name, lang) =>
+  !lang || lang === BASE_CONTENT_LANGUAGE ? name : `${name}_${lang}`;
 
 export const CONTENT_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -36,6 +46,7 @@ export function createContentCache({
   log = () => {},
 }) {
   const memory = new Map(); // name -> docs verified this session
+  const fallback = new Set(); // language collections that don't exist (this session)
   const inflight = new Map(); // name -> Promise<docs>
 
   const readStored = async (name) => {
@@ -103,7 +114,7 @@ export function createContentCache({
     }
   };
 
-  return {
+  const cache = {
     /** All docs of collection `name` (data objects with `id`). */
     get(name) {
       if (memory.has(name)) return Promise.resolve(memory.get(name));
@@ -119,5 +130,21 @@ export function createContentCache({
       inflight.set(name, promise);
       return promise;
     },
+
+    /** The docs of `name` in language `lang`, or the Hebrew docs if that language has no list yet. */
+    async getFor(name, lang) {
+      const target = contentCollectionFor(name, lang);
+      if (target === name || fallback.has(target)) return cache.get(name);
+      try {
+        const docs = await cache.get(target);
+        if (docs.some((d) => d.id !== '_meta')) return docs;
+        log(`ℹ️ [CONTENT] ${target} is empty, using ${name}`);
+      } catch (error) {
+        log(`ℹ️ [CONTENT] ${target} not available (${error?.code || error?.message || error}), using ${name}`);
+      }
+      fallback.add(target);
+      return cache.get(name);
+    },
   };
+  return cache;
 }

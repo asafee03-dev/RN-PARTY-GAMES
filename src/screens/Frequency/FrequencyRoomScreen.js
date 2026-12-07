@@ -11,7 +11,8 @@ import { arrayUnion, doc, getDoc, updateDoc, onSnapshot, runTransaction } from '
 import { atomicPlayerJoin } from '../../utils/playerJoin';
 import storage from '../../utils/storage';
 import { pickForGame, pickRandom } from '../../utils/random';
-import { loadContent } from '../../utils/contentCache';
+import { loadContentFor } from '../../utils/contentCache';
+import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { saveCurrentRoom, loadCurrentRoom, clearCurrentRoom } from '../../utils/navigationState';
 import { setupGameEndDeletion, setupAllAutoDeletions } from '../../utils/roomManagement';
 import { showInterstitialIfAvailable } from '../../utils/interstitialAd';
@@ -141,9 +142,9 @@ const topicKey = (t) => (t.left_side || t.left || '') + '|' + (t.right_side || t
 
 // All topics, in the room's { left_side, right_side } shape (cached in memory
 // and on the device, so a turn doesn't re-read the list). The pick happens
-// inside the transaction.
-const loadTopicPool = async () => {
-  const topicDocs = await loadContent('FrequencyTopic');
+// inside the transaction. Topics come in the room's language.
+const loadTopicPool = async (room) => {
+  const topicDocs = await loadContentFor('FrequencyTopic', roomLanguage(room));
   const valid = [];
   topicDocs.forEach((data) => {
     if (data && data.left && data.right) {
@@ -443,6 +444,10 @@ export default function FrequencyRoomScreen({ navigation, route }) {
     unsubscribeRef.current = onSnapshot(roomRef, (snapshot) => {
       if (snapshot.exists()) {
         const newRoom = { id: snapshot.id, ...snapshot.data() };
+        const me = currentPlayerNameRef.current;
+        if (me && (newRoom.players || []).some(p => p?.name === me)) {
+          registerPlayerLanguage('FrequencyRoom', snapshot.id, newRoom, me);
+        }
         
         // Handle reset trigger for showing ad to all players (non-host)
         // Show ad AFTER state has been updated to lobby (all players are on lobby screen)
@@ -547,19 +552,23 @@ export default function FrequencyRoomScreen({ navigation, route }) {
     }
 
     try {
-      const pool = await loadTopicPool();
+      const pool = await loadTopicPool(room);
       if (pool.length === 0) {
         Alert.alert(S.common.error, S.frequency.room.noTopics);
         return;
       }
 
       const roomRef = doc(db, 'FrequencyRoom', room.id);
+      let mismatch = [];
       const started = await runTransaction(db, async (transaction) => {
         const snap = await transaction.get(roomRef);
         if (!snap.exists()) return false;
         const fresh = snap.data();
         // Guard against double-start (double tap / two devices)
         if (fresh.game_status !== 'lobby') return false;
+        // Everyone must use the room's language
+        mismatch = findLanguageMismatch(fresh, getActivePlayers(fresh).map(p => p.name));
+        if (mismatch.length > 0) return false;
 
         const players = fresh.players || [];
         // Random first clue-giver among active players (it used to be the host)
@@ -585,6 +594,7 @@ export default function FrequencyRoomScreen({ navigation, route }) {
         return true;
       });
 
+      if (mismatch.length > 0) alertLanguageMismatch(mismatch);
       if (started) {
         console.log('✅ Game started successfully');
         const { logGameStart } = await import('../../utils/analytics');
@@ -706,7 +716,7 @@ export default function FrequencyRoomScreen({ navigation, route }) {
 
     try {
       // Topic list is a query, which can't run inside a transaction - load it first
-      const pool = await loadTopicPool();
+      const pool = await loadTopicPool(room);
       if (pool.length === 0) {
         Alert.alert(S.common.error, S.frequency.room.noTopics);
         return;

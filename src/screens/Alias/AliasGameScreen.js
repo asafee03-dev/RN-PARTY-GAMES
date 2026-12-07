@@ -18,7 +18,8 @@ import { setupGameEndDeletion, setupAllAutoDeletions } from '../../utils/roomMan
 import { showInterstitialIfAvailable } from '../../utils/interstitialAd';
 import { serverNow, syncServerClock } from '../../utils/serverClock';
 import { shuffle, uniqueBy } from '../../utils/random';
-import { loadContent } from '../../utils/contentCache';
+import { loadContentFor } from '../../utils/contentCache';
+import { roomLanguage } from '../../utils/roomLanguage';
 import { S } from '../../strings';
 import { colors, radii, spacing, useGameTheme } from '../../theme';
 import { AppText, Badge, Button, Card, Icon, Screen, feedback } from '../../ui';
@@ -219,10 +220,9 @@ export default function AliasGameScreen({ navigation, route }) {
   const initializeRoom = async () => {
     try {
       setIsLoading(true);
-      await Promise.all([
-        loadWordCardsFromDB(),
-        loadRoom()
-      ]);
+      // The room first: its language picks the word list
+      const roomData = await loadRoom();
+      await loadWordCardsFromDB(roomData);
       setupRealtimeListener();
     } catch (error) {
       console.error('Error initializing room:', error);
@@ -247,6 +247,7 @@ export default function AliasGameScreen({ navigation, route }) {
 
       const roomData = { id: roomSnap.id, ...roomSnap.data() };
       setRoom(roomData);
+      return roomData;
     } catch (error) {
       console.error('Error loading room:', error);
       throw error;
@@ -387,10 +388,10 @@ export default function AliasGameScreen({ navigation, route }) {
     }
   }, [room?.id, room?.created_at]);
 
-  const loadWordCardsFromDB = async () => {
+  const loadWordCardsFromDB = async (roomData) => {
     try {
       // Cached in memory and on the device (no full re-read per screen)
-      const cards = await loadContent('WordCard');
+      const cards = await loadContentFor('WordCard', roomLanguage(roomData));
       
       if (cards && cards.length > 0) {
         // Deduplicated: some words are stored twice, and a word must not

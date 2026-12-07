@@ -9,7 +9,8 @@ import { db } from '../../firebase';
 import { doc, getDoc, onSnapshot, query, collection, where, getDocs, runTransaction } from 'firebase/firestore';
 import storage from '../../utils/storage';
 import { shuffle } from '../../utils/random';
-import { loadContent } from '../../utils/contentCache';
+import { loadContentFor } from '../../utils/contentCache';
+import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { S } from '../../strings';
 import { colors, radii, spacing, useGameTheme } from '../../theme';
 import { AppText, Badge, Button, Card, Icon, PlayerChip, Screen } from '../../ui';
@@ -160,6 +161,7 @@ export default function CodenamesSetupScreen({ navigation, route }) {
     unsubscribeRef.current = onSnapshot(roomRef, (snapshot) => {
       if (snapshot.exists()) {
         const updatedRoom = { id: snapshot.id, ...snapshot.data() };
+        if (currentPlayerName) registerPlayerLanguage('CodenamesRoom', snapshot.id, updatedRoom, currentPlayerName);
         setRoom(updatedRoom);
         setIsHost(updatedRoom.host_name === currentPlayerName);
         
@@ -315,7 +317,7 @@ export default function CodenamesSetupScreen({ navigation, route }) {
     // Word list (cached in memory and on the device) - loaded before the transaction
     let selectedWords;
     try {
-      const wordDocs = await loadContent('WordCard');
+      const wordDocs = await loadContentFor('WordCard', roomLanguage(room));
       // A Set: the word list has some duplicate entries, and the same word
       // must never appear on two tiles of one board
       const unique = new Set();
@@ -347,12 +349,17 @@ export default function CodenamesSetupScreen({ navigation, route }) {
 
     try {
       const roomRef = doc(db, 'CodenamesRoom', room.id);
+      let mismatch = [];
       const outcome = await runTransaction(db, async (transaction) => {
         const snap = await transaction.get(roomRef);
         if (!snap.exists()) return 'missing';
         const fresh = snap.data();
         // Refuse a second start: it would deal a different board/key map
         if (fresh.game_status !== 'setup') return 'not_setup';
+        // Everyone on a team must use the room's language
+        const members = [fresh.red_team, fresh.blue_team].flatMap((t) => [t?.spymaster, ...(t?.guessers || [])]);
+        mismatch = findLanguageMismatch(fresh, members);
+        if (mismatch.length > 0) return 'language';
 
         transaction.update(roomRef, {
           // Field paths: clear reveals without overwriting team membership
@@ -375,6 +382,10 @@ export default function CodenamesSetupScreen({ navigation, route }) {
       if (outcome === 'not_setup') {
         // Already started (e.g. double tap) - just go to the game
         navigation.navigate('CodenamesGame', { roomCode });
+        return;
+      }
+      if (outcome === 'language') {
+        alertLanguageMismatch(mismatch);
         return;
       }
       if (outcome !== 'ok') return;

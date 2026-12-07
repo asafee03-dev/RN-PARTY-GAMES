@@ -4,7 +4,7 @@ import PlayModeDialog from '../../components/shared/PlayModeDialog';
 import { db } from '../../firebase';
 import { doc, getDoc, setDoc, query, collection, where, getDocs, Timestamp } from 'firebase/firestore';
 import storage from '../../utils/storage';
-import { S } from '../../strings';
+import { S, getLanguage } from '../../strings';
 import { GameEntryLayout } from '../../ui';
 import { generateUniqueRoomCode } from '../../utils/roomManagement';
 
@@ -82,6 +82,9 @@ export default function SpyHomeScreen({ navigation, route }) {
       const roomData = {
         room_code: newRoomCode,
         host_name: playerName,
+        // The room's language is the host's; everyone must use it to start
+        language: getLanguage(),
+        player_languages: { [playerName]: getLanguage() },
         players: [{ name: playerName }],
         game_status: 'lobby',
         number_of_spies: 1, // Default to 1 spy

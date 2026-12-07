@@ -30,3 +30,10 @@ const cache = createContentCache({
 
 /** All docs of a content collection, as data objects with `id`. */
 export const loadContent = (name) => cache.get(name);
+
+/**
+ * The content list for a language: `<name>_<lang>` (e.g. WordCard_en) when it
+ * exists, otherwise the Hebrew `<name>`. Online games pass the room's
+ * language; single-phone modes pass the app language.
+ */
+export const loadContentFor = (name, lang) => cache.getFor(name, lang);

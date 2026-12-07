@@ -6,7 +6,7 @@ import PlayModeDialog from '../../components/shared/PlayModeDialog';
 import { db } from '../../firebase';
 import { generateUniqueRoomCode } from '../../utils/roomManagement';
 import storage from '../../utils/storage';
-import { S } from '../../strings';
+import { S, getLanguage } from '../../strings';
 import { GameEntryLayout } from '../../ui';
 
 const TEAM_COLORS = ["#EF4444", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#14B8A6", "#F97316"];
@@ -91,6 +91,9 @@ export default function AliasHomeScreen({ navigation, route }) {
       const roomData = {
         room_code: newRoomCode,
         host_name: playerName,
+        // The room's language is the host's; everyone must use it to start
+        language: getLanguage(),
+        player_languages: { [playerName]: getLanguage() },
         teams: makeBaseTeams(),
         game_status: 'setup',
         current_turn: 0,

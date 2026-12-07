@@ -3,7 +3,7 @@ import BannerAd from '../../components/shared/BannerAd';
 import { db } from '../../firebase';
 import { doc, getDoc, setDoc, query, collection, where, getDocs, onSnapshot, Timestamp } from 'firebase/firestore';
 import storage from '../../utils/storage';
-import { S } from '../../strings';
+import { S, getLanguage } from '../../strings';
 import { GameEntryLayout } from '../../ui';
 import { generateUniqueRoomCode } from '../../utils/roomManagement';
 
@@ -99,6 +99,9 @@ export default function DrawHomeScreen({ navigation, route }) {
       const roomData = {
         room_code: code,
         host_name: playerName,
+        // The room's language is the host's; everyone must use it to start
+        language: getLanguage(),
+        player_languages: { [playerName]: getLanguage() },
         players: [{ name: playerName, score: 0, active: true }],
         game_status: 'lobby',
         current_turn_index: 0,

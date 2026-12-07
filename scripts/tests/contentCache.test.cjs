@@ -117,3 +117,55 @@ test('content: lists are cached separately', async () => {
   await c.get('WordCard'); await c.get('DrawWord');
   eq(b.fetchAllCalls, 2, 'one load per list');
 });
+
+// ---- Word pools by language ----
+function multiBackend(collections) {
+  // collections: name -> docs | 'denied'; a missing name is an empty collection
+  const b = { reads: 0, calls: [] };
+  const get = (name) => {
+    b.calls.push(name);
+    const v = collections[name];
+    if (v === 'denied') { const e = new Error('Missing or insufficient permissions.'); e.code = 'permission-denied'; throw e; }
+    return v || [];
+  };
+  b.fetchMeta = async (name) => { b.reads += 1; get(name); return null; };
+  b.fetchCount = async (name) => { b.reads += 1; return get(name).length; };
+  b.fetchAll = async (name) => { const d = get(name); b.reads += Math.max(1, d.length); return d; };
+  return b;
+}
+const HE = [{ id: 'h1', word: 'כלב' }, { id: 'h2', word: 'חתול' }];
+const EN = [{ id: 'e1', word: 'dog' }, { id: 'e2', word: 'cat' }];
+
+test('content by language: Hebrew reads the base collection', async () => {
+  const b = multiBackend({ WordCard: HE });
+  const c = make(b, fakeStorage());
+  eq((await c.getFor('WordCard', 'he')).map((d) => d.word), ['כלב', 'חתול'], 'hebrew');
+  eq((await c.getFor('WordCard', undefined)).length, 2, 'no language = hebrew');
+  assert(!b.calls.some((n) => n.includes('_')), 'never touches a language collection');
+});
+
+test('content by language: uses <name>_en when it exists', async () => {
+  const b = multiBackend({ WordCard: HE, WordCard_en: EN });
+  const c = make(b, fakeStorage());
+  eq((await c.getFor('WordCard', 'en')).map((d) => d.word), ['dog', 'cat'], 'english words');
+  assert(!b.calls.includes('WordCard'), 'hebrew list not read');
+});
+
+test('content by language: missing or empty list falls back to Hebrew, checked once per session', async () => {
+  const b = multiBackend({ WordCard: HE });
+  const c = make(b, fakeStorage());
+  eq((await c.getFor('WordCard', 'es')).map((d) => d.word), ['כלב', 'חתול'], 'fallback words');
+  const esChecks = b.calls.filter((n) => n === 'WordCard_es').length;
+  assert(esChecks > 0 && esChecks <= 3, `es checked ${esChecks} times`);
+  await c.getFor('WordCard', 'es'); await c.getFor('WordCard', 'es');
+  eq(b.calls.filter((n) => n === 'WordCard_es').length, esChecks, 'not checked again this session');
+});
+
+test('content by language: list denied by the rules falls back to Hebrew', async () => {
+  const b = multiBackend({ WordCard: HE, WordCard_en: 'denied' });
+  const c = make(b, fakeStorage());
+  eq((await c.getFor('WordCard', 'en')).length, 2, 'fallback on permission-denied');
+  const before = b.calls.length;
+  await c.getFor('WordCard', 'en');
+  eq(b.calls.length, before, 'no more reads');
+});

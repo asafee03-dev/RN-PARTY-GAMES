@@ -18,7 +18,8 @@ import { AppText, Badge, Button, Card, Dialog, Icon, IconButton, PlayerChip, Scr
 import { getActingHostName, getFirstActiveIndex, getNextActiveIndex, markPlayerInactive } from '../../utils/gameSync';
 import { serverNow, syncServerClock } from '../../utils/serverClock';
 import { pickForGame, pickRandom } from '../../utils/random';
-import { loadContent } from '../../utils/contentCache';
+import { loadContentFor } from '../../utils/contentCache';
+import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { createCoalescingQueue } from '../../logic/draw';
 
 const WINNING_SCORE = 12;
@@ -121,9 +122,9 @@ const buildRoundEnd = (roomData, guesses) => {
 
 // All words (cached in memory and on the device, so a turn doesn't re-read
 // the list). The pick itself happens inside the transaction, against the
-// room's used_words.
-const loadWordPool = async () => {
-  const wordDocs = await loadContent('DrawWord');
+// room's used_words. Words come in the room's language.
+const loadWordPool = async (room) => {
+  const wordDocs = await loadContentFor('DrawWord', roomLanguage(room));
   const words = [];
   wordDocs.forEach((d) => {
     const w = d?.word;
@@ -363,6 +364,9 @@ export default function DrawRoomScreen({ navigation, route }) {
         
         // Handle reset trigger for showing ad to all players (non-host)
         const playerName = currentPlayerNameRef.current || '';
+        if (playerName && (newRoom.players || []).some(p => p?.name === playerName)) {
+          registerPlayerLanguage('DrawRoom', snapshot.id, newRoom, playerName);
+        }
         // Handle reset trigger for showing ad to all players (non-host)
         // Show ad AFTER state has been updated to lobby (all players are on lobby screen)
         if (newRoom.reset_triggered_at && 
@@ -679,19 +683,23 @@ export default function DrawRoomScreen({ navigation, route }) {
     }
 
     try {
-      const pool = await loadWordPool();
+      const pool = await loadWordPool(currentRoom);
       if (pool.length === 0) {
         Alert.alert(S.common.error, S.draw.room.noWords);
         return;
       }
 
       const roomDocRef = doc(db, 'DrawRoom', currentRoom.id);
+      let mismatch = [];
       const started = await runTransaction(db, async (transaction) => {
         const snap = await transaction.get(roomDocRef);
         if (!snap.exists()) return false;
         const fresh = snap.data();
         // Guard against double-start (double tap / two devices)
         if (fresh.game_status !== 'lobby') return false;
+        // Everyone must use the room's language
+        mismatch = findLanguageMismatch(fresh, (fresh.players || []).filter(p => p && p.name && p.active !== false).map(p => p.name));
+        if (mismatch.length > 0) return false;
 
         const players = fresh.players || [];
         // Random first drawer among active players (it used to be the host every game)
@@ -716,6 +724,7 @@ export default function DrawRoomScreen({ navigation, route }) {
         return true;
       });
 
+      if (mismatch.length > 0) alertLanguageMismatch(mismatch);
       if (started) {
         console.log('✅ Game started successfully');
         const { logGameStart } = await import('../../utils/analytics');
@@ -846,7 +855,7 @@ export default function DrawRoomScreen({ navigation, route }) {
 
     try {
       // Word list is a query, which can't run inside a transaction - load it first
-      const pool = await loadWordPool();
+      const pool = await loadWordPool(currentRoom);
       if (pool.length === 0) {
         Alert.alert(S.common.error, S.draw.room.noWords);
         return;

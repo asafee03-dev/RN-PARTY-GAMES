@@ -29,6 +29,7 @@ const ICONS = {
   alert: { glyph: 'alert-circle-outline' },
   home: { glyph: 'home-variant' },
   settings: { glyph: 'cog' },
+  language: { glyph: 'translate' },
   handoff: { glyph: 'hand-back-right' },
   phone: { glyph: 'cellphone' },
   phones: { glyph: 'cellphone-link' },

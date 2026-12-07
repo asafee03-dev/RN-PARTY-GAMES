@@ -7,6 +7,7 @@ import { logAppOpen } from '../utils/analytics';
 import { parseDeepLink } from '../utils/deepLinking';
 import { clearNavigationState, saveNavigationState } from '../utils/navigationState';
 import storage from '../utils/storage';
+import { S } from '../strings';
 import AliasNavigator from './AliasNavigator';
 import CodenamesNavigator from './CodenamesNavigator';
 import DrawNavigator from './DrawNavigator';
@@ -206,6 +207,7 @@ export default function AppNavigator() {
     <NavigationContainer
       ref={navigationRef}
       initialState={undefined}
+      documentTitle={{ formatter: () => S.common.appName }}
       onStateChange={handleStateChange}
       onReady={async () => {
         // Navigation is ready, ensure we're on the correct screen

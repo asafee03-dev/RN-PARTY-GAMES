@@ -9,11 +9,16 @@ import { clearCurrentRoom, loadCurrentRoom, saveCurrentRoom } from '../../utils/
 import storage from '../../utils/storage';
 import { randomInt, shuffle } from '../../utils/random';
 import { syncServerClock } from '../../utils/serverClock';
-import { S } from '../../strings';
+import { S, STRINGS_BY_LANGUAGE } from '../../strings';
 import { colors, radii, spacing, touch, useGameTheme } from '../../theme';
 import { AppText, Button, Card, Icon, IconButton, PlayerChip, Screen, accessibleSurface, readableOn } from '../../ui';
 
 const TEAM_COLORS = ["#EF4444", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#14B8A6", "#F97316"];
+
+// Was this team auto-named after the player ("Dana's team")? Checked in every
+// language, since whoever named it may have used another app language.
+const isPersonalTeamName = (teamName, playerName) =>
+  !!teamName && Object.values(STRINGS_BY_LANGUAGE).some((dict) => dict.alias.board.teamOf(playerName) === teamName);
 
 export default function AliasSetupScreen({ navigation, route }) {
   const theme = useGameTheme();
@@ -234,7 +239,7 @@ export default function AliasSetupScreen({ navigation, route }) {
         });
         team.players.push(playerName);
         if (team.players.length === 1) {
-          team.name = `הקבוצה של ${playerName}`;
+          team.name = S.alias.board.teamOf(playerName);
         }
         return { teams };
       });
@@ -271,8 +276,8 @@ export default function AliasSetupScreen({ navigation, route }) {
           const beforeCount = t.players.length;
           t.players = t.players.filter(p => p !== playerName);
           // If team becomes empty and name was personalized, reset to default
-          if (t.players.length === 0 && beforeCount > 0 && t.name && t.name.startsWith('הקבוצה של ')) {
-            t.name = `קבוצה ${index + 1}`;
+          if (t.players.length === 0 && beforeCount > 0 && isPersonalTeamName(t.name, playerName)) {
+            t.name = S.alias.board.teamFallback(index + 1);
           }
         });
         return { teams };
@@ -312,7 +317,7 @@ export default function AliasSetupScreen({ navigation, route }) {
           TEAM_COLORS[newTeamIndex % TEAM_COLORS.length];
 
         teams.push({
-          name: `קבוצה ${newTeamIndex + 1}`,
+          name: S.alias.board.teamFallback(newTeamIndex + 1),
           color: selectedColor,
           players: [],
           position: 0,

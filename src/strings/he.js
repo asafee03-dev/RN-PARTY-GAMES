@@ -32,6 +32,20 @@ const he = {
     secondsShort: (n) => `${n} שנ׳`,
     timeLeft: 'זמן שנותר',
     hurry: 'מהר!',
+    success: 'הצלחה',
+    copyFailed: 'לא הצלחנו להעתיק',
+    roomCodeCopied: (code) => `קוד החדר ${code} הועתק`,
+    roomLinkCopied: 'קישור החדר הועתק',
+  },
+
+  // Language choice (picker on first launch, home button, settings) and the
+  // "everyone in the same language" rule for starting a game
+  language: {
+    button: 'שפה',
+    title: 'בחירת שפה',
+    hint: 'האפליקציה תיפתח מחדש בשפה שבחרת',
+    mismatchTitle: 'לא כולם באותה שפה',
+    mismatch: (names) => `${names.join(', ')} משתמשים בשפה אחרת. כדי להתחיל, כל השחקנים צריכים להיות באותה שפה.`,
   },
 
   home: {
@@ -94,6 +108,10 @@ const he = {
     board: {
       title: 'לוח המשחק',
       teamFallback: (n) => `קבוצה ${n}`,
+      // Team names saved in the room (in the language of whoever creates/renames them)
+      redTeam: 'קבוצה אדומה',
+      greenTeam: 'קבוצה ירוקה',
+      teamOf: (name) => `הקבוצה של ${name}`,
       position: (p) => `${p}/60`,
       start: 'התחלה',
       finish: 'סיום',
@@ -278,6 +296,8 @@ const he = {
       hostOnlyNewGame: 'רק המארח יכול להתחיל משחק חדש',
       backToMenu: 'חזרה לתפריט הראשי',
       showWords: 'הצג רשימת מילות הקבוצה',
+      rivalsTimeClue: 'זמן למרגל',
+      rivalsTimeGuess: 'זמן למנחשים',
       hideWords: 'סגור רשימת מילות הקבוצה',
       yourTurn: 'התור שלך!',
       giveClue: 'תן רמז לקבוצה',

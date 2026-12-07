@@ -171,7 +171,7 @@ export default function AliasGameScreen({ navigation, route }) {
     const previousGameStatus = previousGameStatusRef.current;
     
     // Reset flag when transitioning to setup from finished/playing/waiting
-    // This allows navigation back to setup when host clicks "משחק חדש"
+    // This allows navigation back to setup when host clicks "new game"
     if (currentGameStatus === 'setup' && previousGameStatus && 
         (previousGameStatus === 'finished' || previousGameStatus === 'playing' || previousGameStatus === 'waiting')) {
       // Reset flag to allow navigation back to setup

@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, StyleSheet, View } from 'react-native';
-import { S } from '../../../strings';
+import { S, getLanguage } from '../../../strings';
 import { borders, colors, radii, spacing, useGameTheme } from '../../../theme';
 import { AppText, Badge, Button, Card, Icon, IconButton, PlayerChip, Screen, TextField, TimerDisplay, feedback } from '../../../ui';
 import { GAME_SECONDS, dealSpyGame, maxSpiesFor } from '../../../logic/spyLocal';
 import { confirmAction } from '../../../utils/gameSync';
 import storage from '../../../utils/storage';
 import { pickFresh, remember } from '../../../utils/random';
-import { loadContent } from '../../../utils/contentCache';
+import { loadContentFor } from '../../../utils/contentCache';
 
 /**
  * Single phone Spy. Everything happens on this phone (no room):
@@ -83,7 +83,7 @@ export default function SpyLocalScreen({ navigation }) {
     try {
       let content;
       if (mode === 'locations') {
-        const locationDocs = await loadContent('SpyLocation');
+        const locationDocs = await loadContentFor('SpyLocation', getLanguage());
         const valid = [];
         locationDocs.forEach((data) => {
           if (data && data.location && Array.isArray(data.roles) && data.roles.length > 0) valid.push(data);
@@ -92,7 +92,7 @@ export default function SpyLocalScreen({ navigation }) {
         content = { location: pickFresh(valid, recentSecretsRef.current, (l) => l.location) };
       } else {
         const words = [];
-        const wordDocs = await loadContent('WordCard');
+        const wordDocs = await loadContentFor('WordCard', getLanguage());
         wordDocs.forEach((d) => {
           const w = d?.word;
           if (typeof w === 'string' && w.trim()) words.push(w.trim());

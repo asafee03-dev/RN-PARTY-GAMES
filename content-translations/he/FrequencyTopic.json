@@ -1,0 +1,681 @@
+[
+ {
+  "id": "0shd8LMzGJ0CAKJFt1Qa",
+  "right": "סרט שאי אפשר לראות עם ההורים",
+  "left": "סרט שאפשר לראות עם ההורים"
+ },
+ {
+  "id": "1Z8b0VB2FUPlT475zCax",
+  "right": "רכב טוב",
+  "left": "רכב לא טוב"
+ },
+ {
+  "id": "1o6FS51JhJe8FbYYvxsi",
+  "left": "חולשה",
+  "right": "חוזקה"
+ },
+ {
+  "id": "2B0sUiT1Ct1ZpwzgULY6",
+  "left": "לא גניבה",
+  "right": "גניבה"
+ },
+ {
+  "id": "4GcDl4Mnm8kP2UaHl7tj",
+  "right": "דבר שמתדרדרים בו עם הגיל",
+  "left": "דבר שמשתפרים בו עם הגיל"
+ },
+ {
+  "id": "5rpq5U3ambiR7WPsIq9B",
+  "right": "לאכול חם",
+  "left": "לאכול קר"
+ },
+ {
+  "id": "6BlK5aTZQpijyjONFqbV",
+  "left": "שמלאני",
+  "right": "ימני"
+ },
+ {
+  "id": "6ZpgiH3vzcI4xKrQUbSQ",
+  "left": "יש לו אנדרואיד",
+  "right": "יש לו אייפון"
+ },
+ {
+  "id": "6uO3sQq6Zcg3ZoxLt1cP",
+  "left": "קלאסי",
+  "right": "עממי"
+ },
+ {
+  "id": "7U3QA8zZ6Wqlo9TE9FyN",
+  "right": "משחק שמתאים ליום כיפור",
+  "left": "משחק שלא מתאים ליום כיפור"
+ },
+ {
+  "id": "7UxhnnwEEjuz1Gsln4Bc",
+  "left": "דמות טובה",
+  "right": "דמות רעה"
+ },
+ {
+  "id": "7ZgZXFHAU5zkR7QHrdgJ",
+  "right": "משחק קופסה מעולה",
+  "left": "משחק קופסה משעמם"
+ },
+ {
+  "id": "7fehQiIAZjFDO5K3cTb1",
+  "right": "אוכל לשבעה",
+  "left": "אוכל לחתונה"
+ },
+ {
+  "id": "7qtROJY0l6DwWOv8f6ff",
+  "left": "מפורסם בזכות כישרון",
+  "right": "מפורסם בלי סיבה"
+ },
+ {
+  "id": "7xwNwWbaqWohP9AaEjs9",
+  "left": "פחד הגיוני",
+  "right": "פחד מוגזם"
+ },
+ {
+  "id": "80sLarN7mRVkvCNJYJcQ",
+  "left": "לא מפתיע",
+  "right": "מפתיע"
+ },
+ {
+  "id": "8EeoHSboOFhBZthXsoFS",
+  "left": "טרנד שיעבור",
+  "right": "טרנד שיישאר"
+ },
+ {
+  "id": "8VxQedUxqUy2NceWrG5g",
+  "right": "לא סימפ",
+  "left": "סימפ"
+ },
+ {
+  "id": "8w5NqKdKXsiOlue9L4W4",
+  "right": "מאכל שקשה להכין",
+  "left": "מאכל שקל להכין"
+ },
+ {
+  "id": "94gnvWvZ3ShSkahLq5ji",
+  "left": "שעה לא טובה ביום לעשן",
+  "right": "שעה טובה ביום לעשן"
+ },
+ {
+  "id": "97NuVDIRw77lqUgFwKAS",
+  "left": "דבר שמסתירים מההורים",
+  "right": "דבר שמספרים להורים"
+ },
+ {
+  "id": "9CUC9hbT3ps1vqOn592T",
+  "left": "תחביב זול",
+  "right": "תחביב יקר"
+ },
+ {
+  "id": "9VgqdmdgOd8ZAJli4AJv",
+  "right": "משתף חברים",
+  "left": "לא משתף חברים"
+ },
+ {
+  "id": "9dIoMVesocinolA9qCvv",
+  "right": "בטוח",
+  "left": "מסוכן"
+ },
+ {
+  "id": "AZhoJ6ogMewF6viB4Klw",
+  "left": "שובניסט",
+  "right": "פמיניסט"
+ },
+ {
+  "id": "AeaeWN1YUITxsNKuJQgZ",
+  "left": "דבר שקל להסביר",
+  "right": "דבר שקשה להסביר"
+ },
+ {
+  "id": "BY7UmiBhRWFVyUBvZyUE",
+  "left": "רהיט לא שימושי",
+  "right": "רהיט שימושי"
+ },
+ {
+  "id": "BYqBfG4csXSCwrmJBN9M",
+  "right": "ממרח לא מתאים לפיתה",
+  "left": "ממרח מתאים לפיתה"
+ },
+ {
+  "id": "CNQxdaJvuFmbKmnBLpLN",
+  "right": "לא שם טיפ",
+  "left": "שם טיפ"
+ },
+ {
+  "id": "D30z2S85rJvRL7I4Noo4",
+  "left": "תרופה קלינית",
+  "right": "תרופת סבתא"
+ },
+ {
+  "id": "DS7HOK3VMwsGymCL9mFC",
+  "right": "שאלה קשה בראיון עבודה",
+  "left": "שאלה קלה בראיון עבודה"
+ },
+ {
+  "id": "DfTeZf1J0mra9lIVdfGL",
+  "right": "שם של כלב",
+  "left": "שם של חתול"
+ },
+ {
+  "id": "EVG8J3PgXaWyvlqkrtOg",
+  "left": "יותר טוב בקיץ",
+  "right": "יותר טוב בחורף"
+ },
+ {
+  "id": "EpIw9jSpluwqRsHNu1U4",
+  "left": "מקצוע שיחליפו רובוטים",
+  "right": "מקצוע שרובוט לא יחליף"
+ },
+ {
+  "id": "FjRHcpQKcJ7fm2omGwiv",
+  "left": "מקום טוב לטיול גדול",
+  "right": "מקום לא טוב לטיול גדול"
+ },
+ {
+  "id": "G4Ls5kii6TMaaCJhfct6",
+  "right": "מקצוע מרתק",
+  "left": "מקצוע משעמם"
+ },
+ {
+  "id": "G9Qnao0FUGCAL7zew0Bf",
+  "left": "לא הייתי גר איתו",
+  "right": "כן הייתי גר איתו"
+ },
+ {
+  "id": "GAyML0VE9bTZ86sMWB8Y",
+  "left": "נוף לא יפה",
+  "right": "נוף יפה"
+ },
+ {
+  "id": "GYuhT0193QyxjongK0Ei",
+  "right": "תרבות לא ישראלית",
+  "left": "תרבות ישראלית"
+ },
+ {
+  "id": "GeCUehlFKxv7LU9TeuTx",
+  "left": "מאנץ מוזר",
+  "right": "מאנץ לגיטימי"
+ },
+ {
+  "id": "Go2oOO4KtxXll8DWYJgN",
+  "left": "פחדן",
+  "right": "אמיץ"
+ },
+ {
+  "id": "Gw2YZdV9cVdtgxvQCdj2",
+  "right": "בוגר",
+  "left": "ילדותי"
+ },
+ {
+  "id": "HFqjNcC9DiAzpDjRsw0R",
+  "left": "מדינה תיירותית",
+  "right": "מדינה לא תיירותית"
+ },
+ {
+  "id": "HXnhuqxRFE9TnZA9ZWjj",
+  "right": "משפט התחלה לא טוב",
+  "left": "משפט התחלה טוב"
+ },
+ {
+  "id": "I45cfqvZyMVTQaS0xo4k",
+  "left": "מתנה גרועה",
+  "right": "מתנה מושלמת"
+ },
+ {
+  "id": "IMSqQzOkiYAsppSPHUwz",
+  "left": "חיה חמודה",
+  "right": "חיה מפחידה"
+ },
+ {
+  "id": "IeDN8K7kfJmqMOC4r3sh",
+  "left": "מוערך מדי",
+  "right": "לא מוערך מספיק"
+ },
+ {
+  "id": "IsVPO5wzgaZaxVj6qwF2",
+  "left": "עניין של מזל",
+  "right": "עניין של כישרון"
+ },
+ {
+  "id": "J7KT0rf7JxKFq4jBYIU2",
+  "left": "טכנולוגיה מיושנת",
+  "right": "טכנולוגיה עתידנית"
+ },
+ {
+  "id": "JPo48OKNocaLCoEqNaps",
+  "right": "סמאש",
+  "left": "פאס"
+ },
+ {
+  "id": "Ju1eIWzHXmZY1CcqIbwW",
+  "right": "עבודה לא שווה את הכסף",
+  "left": "עבודה שווה את הכסף"
+ },
+ {
+  "id": "L8HZSRaDHXFRQjl612J7",
+  "left": "שם משפחה מזרחי",
+  "right": "שם משפחה אשכנזי"
+ },
+ {
+  "id": "LafcfK8tB67oZsWcIjyA",
+  "left": "תירוץ לא טוב",
+  "right": "תירוץ טוב"
+ },
+ {
+  "id": "MAbqy9RvVqdQQ2klRBrO",
+  "right": "משחק תחרותי",
+  "left": "משחק לא תחרותי"
+ },
+ {
+  "id": "MYbmUm2j8UuTI6UTtDLL",
+  "left": "לעשות לבד",
+  "right": "לעשות עם ההורים"
+ },
+ {
+  "id": "MaztkaEdoQRhypEya4ZM",
+  "left": "מקום שקט",
+  "right": "מקום רועש"
+ },
+ {
+  "id": "MmXYiKcZk4etOe5H69ho",
+  "right": "כוח על חזק",
+  "left": "כוח על חלש"
+ },
+ {
+  "id": "NQg8xJVypSsB26Ct4BqE",
+  "left": "אפליקציה שימושית",
+  "right": "אפליקציה לא שימושית"
+ },
+ {
+  "id": "OHN8KmOeoIEnf4hJa7PP",
+  "left": "מסעדה לא טובה",
+  "right": "מסעדה טובה"
+ },
+ {
+  "id": "OPJePkedIxUweXMgRaMp",
+  "right": "מקום שמותר לאחר אליו",
+  "left": "מקום שאסור לאחר אליו"
+ },
+ {
+  "id": "OaKPXzBMWmGsw1kuFEOF",
+  "left": "עונש קל",
+  "right": "עונש חמור"
+ },
+ {
+  "id": "OpC97GLFIre7AwwuxIVK",
+  "left": "מקום טוב לעבוד ממנו",
+  "right": "מקום גרוע לעבוד ממנו"
+ },
+ {
+  "id": "QXt2QQ6WZroD9ZWVTUwo",
+  "left-": "מרגיע",
+  "right": "מלחיץ"
+ },
+ {
+  "id": "QcxqudS9RVKRYYasucCU",
+  "right": "קשה לצייר",
+  "left": "קל לצייר"
+ },
+ {
+  "id": "S8ZFkhZT7NGgi58MeeBB",
+  "right": "בגד לקיץ",
+  "left": "בגד לחורף"
+ },
+ {
+  "id": "TWdDQ1aSx3JjaCqTxjdg",
+  "right": "נדיב",
+  "left": "קמצן"
+ },
+ {
+  "id": "Tb9qMw0Uqe5UJKnpJHZ8",
+  "right": "בגידה",
+  "left": "לא בגידה"
+ },
+ {
+  "id": "UYUcB3M582cR3m8gLkm2",
+  "left": "מעצבן",
+  "right": "לא מעצבן"
+ },
+ {
+  "id": "UsOhkJeiqFRezSOLMX5D",
+  "left": "משחק קצר",
+  "right": "משחק ארוך"
+ },
+ {
+  "id": "VCUMGzQw4DpoEShiGQ0Z",
+  "right": "כינוי מעליב",
+  "left": "כינוי מחמיא"
+ },
+ {
+  "id": "W5gSPmCcZMNkt12QJg3u",
+  "right": "מקום טוב להחביא ציוד כשנכנסים לים",
+  "left": "מקום לא טוב להחביא ציוד כשנכנסים לים"
+ },
+ {
+  "id": "WjaqTY0sbk0GxB5tIUVb",
+  "left": "אין מזה מספיק",
+  "right": "יש מזה יותר מדי"
+ },
+ {
+  "id": "Wkkss1IJtSbuLkdkPBUH",
+  "right": "מחשבה עמוקה",
+  "left": "מחשבה רדודה"
+ },
+ {
+  "id": "XM5JezuWMx0Z9DMqTYbl",
+  "right": "סדרה שרואים שוב",
+  "left": "סדרה שלא רואים שוב"
+ },
+ {
+  "id": "XnOjmBZpkStGZdtKcarq",
+  "right": "אוכל לא בריא",
+  "left": "אוכל בריא"
+ },
+ {
+  "id": "Yubf0pXPKEKc8A2ZP3ZV",
+  "left": "מעשה לא אמיץ",
+  "right": "מעשה אמיץ"
+ },
+ {
+  "id": "ZSJNUXlGltu5rmihM3uT",
+  "left": "לקנות מוכן",
+  "right": "להכין בבית"
+ },
+ {
+  "id": "ZfVH2FEzA4HBqO171oAp",
+  "right": "דרך טובה להציע נישואים",
+  "left": "דרך לא טובה להציע נישואים"
+ },
+ {
+  "id": "_meta",
+  "version": 1
+ },
+ {
+  "id": "aQfuwvSfUtkjzmZXaozi",
+  "left": "לא מביך",
+  "right": "מאוד מביך"
+ },
+ {
+  "id": "baZXMT5DxRn8J2o96uOl",
+  "left": "מוזיקה לא למסיבות",
+  "right": "מוזיקה למסיבות"
+ },
+ {
+  "id": "cUxVi7i09bPIBkL9MrLj",
+  "right": "נבל מצחיק",
+  "left": "נבל מפחיד"
+ },
+ {
+  "id": "cyb6PY8yI8Tt2BxYciPQ",
+  "right": "חוק חיוני",
+  "left": "חוק מיותר"
+ },
+ {
+  "id": "dEP4gYJDwspHeeuCo1lZ",
+  "right": "ספורט מרתק לצפייה",
+  "left": "ספורט משעמם לצפייה"
+ },
+ {
+  "id": "dVV1xeenSJK2WHS9s8F3",
+  "right": "חבר אמיתי",
+  "left": "חבר מזוייף"
+ },
+ {
+  "id": "dcqj418nwD7QuuqG095A",
+  "left": "פסיכופט",
+  "right": "לא פסיכופט"
+ },
+ {
+  "id": "f3ImqNT9ZRbbCSlElcTZ",
+  "left": "דבר שעושים פעם בחיים",
+  "right": "דבר שעושים כל יום"
+ },
+ {
+  "id": "g1ZcTsRysnQRXabvAR66",
+  "right": "אימוגי סקסי",
+  "left": "אימוגי לא סקסי"
+ },
+ {
+  "id": "gCWLMTOWqY824fLXhTnd",
+  "right": "שירות טוב במסעדה",
+  "left": "שירות רע במסעדה"
+ },
+ {
+  "id": "gER8vNOvy6wtWFmCjnUb",
+  "left": "דגל אדום",
+  "right": "דגל ירוק"
+ },
+ {
+  "id": "gbs66SarSjoQDPnhPlvy",
+  "left": "עבודה סזיפית",
+  "right": "עבודה ציל"
+ },
+ {
+  "id": "glxOzR2Ocn3FBnv79y15",
+  "right": "ריח טוב",
+  "left": "ריח רע"
+ },
+ {
+  "id": "h4IEdHcIlqjAdXMJzaSd",
+  "right": "לשים בסלט",
+  "left": "לא לשים בסלט"
+ },
+ {
+  "id": "i9Uf8pbZ4zVRPQXfEz2l",
+  "left": "מקום לא טוב לדייט ראשון",
+  "right": "מקום טוב לדייט ראשון"
+ },
+ {
+  "id": "iBpjSSFT0LKPkHIEn7tU",
+  "right": "חכם",
+  "left": "טיפש"
+ },
+ {
+  "id": "j44zsY8JdLzkWRSllriV",
+  "right": "שיר לא גיי",
+  "left": "שיר גיי"
+ },
+ {
+  "id": "kchAu8sZ07XUhSSza8E0",
+  "left": "משעמם",
+  "right": "מעניין"
+ },
+ {
+  "id": "kkWGi34BvgLE2jZxpjA8",
+  "right": "גיל טוב להתחיל לשתות בו",
+  "left": "גיל לא טוב להתחיל לשתות בו"
+ },
+ {
+  "id": "lBIPKMuYQ9Hr2dbQ0d22",
+  "left": "שביר",
+  "right": "לא שביר"
+ },
+ {
+  "id": "ltUyiBPin7teGG3IzbIc",
+  "right": "מקום טוב להפליץ בו",
+  "left": "מקום לא טוב להפליץ בו"
+ },
+ {
+  "id": "mBA8bXEMPkIx8RnMLHGl",
+  "right": "תוספת נפוצה לפיצה",
+  "left": "תוספת נדירה לפיצה"
+ },
+ {
+  "id": "mNDRNbjbN0Szq1DBS8SX",
+  "left": "מילה יפה",
+  "right": "מילה מכוערת"
+ },
+ {
+  "id": "o6arLiPedZb78dHGvhcT",
+  "right": "שיר עצוב",
+  "left": "שיר שמח"
+ },
+ {
+  "id": "o9Bb8h2SwOUbsDbMkBAD",
+  "right": "לא ממכר",
+  "left": "ממכר"
+ },
+ {
+  "id": "oKRa3CDAjyjFJLBF4Oy2",
+  "left": "מיותר",
+  "right": "רלוונטי"
+ },
+ {
+  "id": "oaUPVREbMmAbGehOQxBr",
+  "left": "לא נוח לישיבה",
+  "right": "נוח לישיבה"
+ },
+ {
+  "id": "ogULICRkN4U2bEvlO06q",
+  "left": "לא באנגר",
+  "right": "באנגר"
+ },
+ {
+  "id": "ohdsyh2CDZfw0prQnsFE",
+  "left": "דבר שמתאים לשבת בבוקר",
+  "right": "דבר שמתאים לשבת בערב"
+ },
+ {
+  "id": "ouIng5Wk68GPzWzoKVFd",
+  "right": "לעשות בטלפון",
+  "left": "לעשות במחשב"
+ },
+ {
+  "id": "par8iftAj6Of0l2Xc1El",
+  "left": "שיר שכיף לשרוק",
+  "right": "שיר שלא כיף לשרוק"
+ },
+ {
+  "id": "qJ6i4VU3MIgLetE5oAEf",
+  "right": "אסון",
+  "left": "בעיה קטנה"
+ },
+ {
+  "id": "qnCdtLiXDRgNFmShYTd0",
+  "right": "תבלין טוב",
+  "left": "תבלין לא טוב"
+ },
+ {
+  "id": "srITquzhbiGizbIHnngR",
+  "left": "חיה שהייתי מאמץ",
+  "right": "חיה שלא הייתי מאמץ"
+ },
+ {
+  "id": "t9gar1qDFbU7vwuL9iyS",
+  "right": "רק חדש",
+  "left": "כדאי לקנות משומש"
+ },
+ {
+  "id": "tNfRjnTNHcPOoCNOoKo8",
+  "left": "צבע מרגיע",
+  "right": "צבע מעצבן"
+ },
+ {
+  "id": "tRvqDn72LM1oeLFy5Ku0",
+  "right": "שם נדיר",
+  "left": "שם נפוץ"
+ },
+ {
+  "id": "tSKHmcyllABcuTfxFAX5",
+  "right": "חג טוב",
+  "left": "חג לא טוב"
+ },
+ {
+  "id": "tb7fNKyR15WeokzIMTzl",
+  "right": "נשמע רע",
+  "left": "נשמע טוב"
+ },
+ {
+  "id": "tcQNT7yN9MjSuNKc3EpH",
+  "right": "למבוגרים",
+  "left": "לילדים"
+ },
+ {
+  "id": "tukTBdllMiIeauzvqqCk",
+  "right": "ניתוח לא קריטי",
+  "left": "ניתוח קריטי"
+ },
+ {
+  "id": "txmvmO1PgSWJfgDItRnZ",
+  "right": "שם של בן",
+  "left": "שם של בת"
+ },
+ {
+  "id": "uWhIUVKpPUDq4N9tTCW0",
+  "left": "ריכול",
+  "right": "לא ריכול"
+ },
+ {
+  "id": "uor2CXiBp0hM0oQ7Rhbs",
+  "right": "דבר ששווה לשלם עליו ביוקר",
+  "left": "דבר שכדאי לקנות בזול"
+ },
+ {
+  "id": "v18RbA0qnevvbZ5q7Xfy",
+  "right": "מנהג רגיל",
+  "left": "מנהג מוזר"
+ },
+ {
+  "id": "vIB2fVBhwp9b7mQW3EQt",
+  "right": "משהו שלגיטימי לעשות בשיעור בית ספר",
+  "left": "משהו שלא לגיטימי לעשות בשיעור בית ספר"
+ },
+ {
+  "id": "voXnGHcVbMRafaeovAxY",
+  "left": "קרינג",
+  "right": "מצחיק"
+ },
+ {
+  "id": "wF84Tbffccq751LCBU4L",
+  "left": "פופ",
+  "right": "רוק"
+ },
+ {
+  "id": "x79fnsLGNvJmAO9Aze01",
+  "left": "להלעות לקלוז",
+  "right": "להעלות לסטורי"
+ },
+ {
+  "id": "xinr54miljR92gqQryuL",
+  "left": "דבר לא שימושי",
+  "right": "דבר שימושי"
+ },
+ {
+  "id": "yEMujHnkwu0WJ5TTDeAr",
+  "left": "בית קפה לא טוב",
+  "right": "בית קפה טוב"
+ },
+ {
+  "id": "yjuFLs2bUQ6U5gAAQz6O",
+  "left": "שיר שמכירים מילים",
+  "right": "שיר שרק מזמזמים"
+ },
+ {
+  "id": "ymkaEnTgqPEogKMPCa1S",
+  "right": "החלטה פזיזה",
+  "left": "החלטה אחראית"
+ },
+ {
+  "id": "z65WGEsJLZ9Ak64Wodhb",
+  "right": "מדינה יפה",
+  "left": "מדינה לא יפה"
+ },
+ {
+  "id": "zEcyPInn0hwh1FdJuO73",
+  "left": "מקום טוב להוריד בו חולצה",
+  "right": "מקום לא טוב להוריד בו חולצה"
+ },
+ {
+  "id": "zlCK2VVO7xLJ9d05kWHv",
+  "left": "פרס ניחומים",
+  "right": "פרס ראשון"
+ },
+ {
+  "id": "zsojJDfPQGpltJZq6FUW",
+  "right": "מקום גרוע לגור בו",
+  "left": "מקום טוב לגור בו"
+ }
+]

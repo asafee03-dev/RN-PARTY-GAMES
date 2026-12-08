@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { S } from '../../strings';
 import { borders, colors, depth, GameThemeProvider, motion, radii, spacing, useGameTheme } from '../../theme';
 import { AppText, feedback, Icon, IconButton, Screen } from '../../ui';
+import { LanguageDialog } from '../../components/shared/LanguagePicker';
 
 // Order and navigation targets are unchanged from the previous home screen
 const GAMES = [
@@ -69,6 +70,7 @@ function GameBox({ game, index, onPress }) {
 
 export default function HomeScreen({ navigation }) {
   const reducedMotion = useReducedMotion();
+  const [languageOpen, setLanguageOpen] = useState(false);
 
   const handleGameClick = (game) => {
     // Navigate to parent navigator (AppNavigator) - same as before
@@ -86,6 +88,8 @@ export default function HomeScreen({ navigation }) {
       header={
         <View style={styles.topBar}>
           <IconButton icon="settings" label={S.home.settings} onPress={() => navigation.navigate('Settings')} />
+          <IconButton icon="language" label={S.language.button} onPress={() => setLanguageOpen(true)} />
+          <LanguageDialog visible={languageOpen} onClose={() => setLanguageOpen(false)} />
         </View>
       }
     >
@@ -131,6 +135,7 @@ const styles = StyleSheet.create({
   topBar: {
     flexDirection: 'row',
     justifyContent: 'flex-start', // start side (right in RTL)
+    gap: spacing.sm,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.sm,
   },

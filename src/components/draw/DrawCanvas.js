@@ -1,23 +1,27 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import Svg, { G, Path } from 'react-native-svg';
+import { GRID, GRID_HEIGHT, SHEET_ASPECT, sheetHeight, toGridPoint } from './sheet';
 
 /**
  * Drawing canvas with device-independent coordinates.
  *
- * Every stroke is stored on a fixed GRID x GRID square (0..1000, i.e. 0..1
- * with three decimals) and drawn through an SVG viewBox, so each device scales
- * the whole drawing - stroke thickness included - to its own canvas size. An
- * iPad drawing is shown complete on a phone and the other way round.
+ * The sheet is a 3:4 portrait rectangle on every device. Every stroke is
+ * stored on a fixed GRID x GRID_HEIGHT grid (0..1000 wide, 0..1333 tall) and
+ * drawn through an SVG viewBox, so each device scales the whole drawing -
+ * stroke thickness included - to its own canvas size. An iPad drawing is
+ * shown complete on a phone and the other way round. (The sheet used to be a
+ * 1000 x 1000 square; those strokes still sit in the same place.)
  *
  * Stroke format (written to Firestore by the Draw screen):
  *   { v: 2, path: 'M 120 340 Q ...' (grid units), color, width (grid units), points: [] }
  * Strokes without v: 2 (the old pixel format) are ignored, never crash.
  *
  * props: strokes, onStrokeComplete(stroke), canDraw, color, brushSize (px on a
- * ~360px phone canvas, converted to grid units), toolType, size (px, square)
+ * ~360px phone canvas, converted to grid units), toolType, width (px; the
+ * height is width * 4/3)
  */
-export const GRID = 1000;
+export { GRID, GRID_HEIGHT, SHEET_ASPECT };
 export const STROKE_VERSION = 2;
 const BRUSH_TO_GRID = GRID / 360; // keeps the old look of 3/6/9 px brushes on a phone
 
@@ -48,14 +52,15 @@ export default function DrawCanvas({
   color = '#000000',
   brushSize = 3,
   toolType = 'pencil',
-  size = 300,
+  width = 300,
 }) {
+  const height = sheetHeight(width);
   const [currentPath, setCurrentPath] = useState(null);
   const pointsRef = useRef([]);
   const drawingRef = useRef(false);
   // The PanResponder is created once, so it reads the latest props from a ref
   const latest = useRef({});
-  latest.current = { canDraw, color, brushSize, toolType, size, onStrokeComplete };
+  latest.current = { canDraw, color, brushSize, toolType, width, onStrokeComplete };
 
   // Turn ended / tool disabled mid-stroke: drop the unfinished stroke
   useEffect(() => {
@@ -72,12 +77,9 @@ export default function DrawCanvas({
     return { color: eraser ? '#FFFFFF' : c, width: round1((eraser ? b * 2 : b) * BRUSH_TO_GRID) };
   };
 
-  // Touch position (px inside the canvas) -> grid units, clamped to the sheet
   const toGrid = (evt) => {
-    const s = latest.current.size || 1;
     const { locationX, locationY } = evt.nativeEvent;
-    const clamp = (v) => Math.max(0, Math.min(GRID, Math.round((v / s) * GRID)));
-    return { x: clamp(locationX), y: clamp(locationY) };
+    return toGridPoint(locationX, locationY, latest.current.width);
   };
 
   const panResponder = useMemo(
@@ -123,10 +125,10 @@ export default function DrawCanvas({
 
   return (
     <View
-      style={[styles.sheet, { width: size, height: size }, canDraw && styles.drawing]}
+      style={[styles.sheet, { width, height }, canDraw && styles.drawing]}
       {...(canDraw ? panResponder.panHandlers : {})}
     >
-      <Svg width={size} height={size} viewBox={`0 0 ${GRID} ${GRID}`} pointerEvents="none">
+      <Svg width={width} height={height} viewBox={`0 0 ${GRID} ${GRID_HEIGHT}`} pointerEvents="none">
         <G>
           {visible.map((s, i) => (
             <Path key={i} d={s.path} stroke={s.color} strokeWidth={s.width} fill="none" strokeLinecap="round" strokeLinejoin="round" />

@@ -6,16 +6,17 @@ import PlayModeDialog from '../../components/shared/PlayModeDialog';
 import { db } from '../../firebase';
 import { generateUniqueRoomCode } from '../../utils/roomManagement';
 import storage from '../../utils/storage';
-import { S } from '../../strings';
+import { S, getLanguage } from '../../strings';
 import { GameEntryLayout } from '../../ui';
 
 const TEAM_COLORS = ["#EF4444", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#14B8A6", "#F97316"];
 
 
 
-const BASE_TEAMS = [
-  { name: "קבוצה אדומה", position: 0, color: TEAM_COLORS[0], players: [] },
-  { name: "קבוצה ירוקה", position: 0, color: TEAM_COLORS[2], players: [] }
+// Built when a room is created, so the names are in the creator's language
+const makeBaseTeams = () => [
+  { name: S.alias.board.redTeam, position: 0, color: TEAM_COLORS[0], players: [] },
+  { name: S.alias.board.greenTeam, position: 0, color: TEAM_COLORS[2], players: [] }
 ];
 
 export default function AliasHomeScreen({ navigation, route }) {
@@ -90,7 +91,10 @@ export default function AliasHomeScreen({ navigation, route }) {
       const roomData = {
         room_code: newRoomCode,
         host_name: playerName,
-        teams: BASE_TEAMS,
+        // The room's language is the host's; everyone must use it to start
+        language: getLanguage(),
+        player_languages: { [playerName]: getLanguage() },
+        teams: makeBaseTeams(),
         game_status: 'setup',
         current_turn: 0,
         round_active: false,

@@ -11,6 +11,7 @@
 import { Alert, Platform } from 'react-native';
 import { doc, runTransaction } from 'firebase/firestore';
 import { db } from '../firebase';
+import { S } from '../strings';
 
 export const getActivePlayers = (roomData) =>
   (roomData?.players || []).filter(p => p && p.name && p.active !== false);
@@ -76,7 +77,7 @@ export const confirmAction = (title, message, onConfirm) => {
     return;
   }
   Alert.alert(title, message, [
-    { text: 'ביטול', style: 'cancel' },
-    { text: 'אישור', style: 'destructive', onPress: onConfirm }
+    { text: S.common.cancel, style: 'cancel' },
+    { text: S.common.confirm, style: 'destructive', onPress: onConfirm }
   ]);
 };

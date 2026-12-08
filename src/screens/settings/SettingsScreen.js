@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, StyleSheet, Switch, View } from 'react-native';
-import { S } from '../../strings';
+import { LANGUAGE_NAMES, S, getLanguage } from '../../strings';
 import { colors, spacing, useGameTheme } from '../../theme';
 import { AppText, Badge, Button, Card, HAPTICS_KEY, Icon, IconButton, Screen, TextField, setHapticsEnabled } from '../../ui';
 import storage from '../../utils/storage';
+import { LanguageDialog } from '../../components/shared/LanguagePicker';
 
 export default function SettingsScreen({ navigation }) {
   const theme = useGameTheme();
@@ -11,6 +12,7 @@ export default function SettingsScreen({ navigation }) {
   const [haptics, setHaptics] = useState(true);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+  const [languageOpen, setLanguageOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -111,6 +113,24 @@ export default function SettingsScreen({ navigation }) {
           />
         </View>
       </Card>
+
+      <Card style={styles.section}>
+        <View style={styles.row}>
+          <Icon name="language" size={24} color={theme.accentInk} />
+          <AppText variant="title" color={theme.accentInk} accessibilityRole="header">
+            {S.language.title}
+          </AppText>
+        </View>
+        <Button
+          title={LANGUAGE_NAMES[getLanguage()]}
+          variant="secondary"
+          icon="language"
+          onPress={() => setLanguageOpen(true)}
+          accessibilityLabel={`${S.language.button}: ${LANGUAGE_NAMES[getLanguage()]}`}
+          fullWidth
+        />
+      </Card>
+      <LanguageDialog visible={languageOpen} onClose={() => setLanguageOpen(false)} />
 
       <Button title={S.settings.save} icon="check" onPress={handleSave} fullWidth />
       {saved ? <Badge label={S.settings.saved} icon="checkCircle" tone="success" /> : null}

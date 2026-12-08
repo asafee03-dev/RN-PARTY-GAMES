@@ -1,34 +1,47 @@
 import React from 'react';
 import { I18nManager, Platform } from 'react-native';
 import { reloadAppAsync } from 'expo';
+import { getLanguage, isRTLLanguage } from '../strings';
 
 /**
- * Enable real right-to-left layout (the app is Hebrew).
+ * Layout direction follows the app language: Hebrew is right-to-left,
+ * English and Spanish are left-to-right.
  *
  * Native: I18nManager.forceRTL is persisted by the OS but only applies to a
- * fresh JS instance, so on the very first launch we reload once.
+ * fresh JS instance, so when the stored direction is wrong we reload once.
  * Web: set dir/lang on <html> (flex rows, text, inputs follow it) - see also
  * <RTLRoot> below for styles.
  *
- * Call before the root component renders.
+ * Returns true when a reload was started (render nothing until it happens).
  */
-export function setupRTL() {
+export function applyDirection(lang) {
+  const rtl = isRTLLanguage(lang);
+
   if (Platform.OS === 'web') {
     if (typeof document !== 'undefined') {
-      document.documentElement.dir = 'rtl';
-      document.documentElement.lang = 'he';
+      document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+      document.documentElement.lang = lang;
     }
-    return;
+    return false;
   }
 
-  I18nManager.allowRTL(true);
-  if (!I18nManager.isRTL) {
-    I18nManager.forceRTL(true);
-    reloadAppAsync('Enable RTL layout').catch((error) => {
-      // If reload isn't available, RTL takes effect on the next app start
-      console.warn('⚠️ Could not reload to apply RTL:', error?.message || error);
-    });
+  I18nManager.allowRTL(rtl);
+  I18nManager.forceRTL(rtl);
+  if (I18nManager.isRTL === rtl) return false;
+  reloadApp(rtl ? 'Enable RTL layout' : 'Enable LTR layout');
+  return true;
+}
+
+/** Restart the JS app (native) or reload the page (web). */
+export function reloadApp(reason) {
+  if (Platform.OS === 'web') {
+    if (typeof window !== 'undefined') window.location.reload();
+    return;
   }
+  reloadAppAsync(reason).catch((error) => {
+    // If reload isn't available, the change takes effect on the next app start
+    console.warn('⚠️ Could not reload the app:', error?.message || error);
+  });
 }
 
 /**
@@ -49,8 +62,9 @@ if (Platform.OS === 'web') {
 
 export function RTLRoot({ children }) {
   if (WebLocaleProvider) {
+    const lang = getLanguage();
     return (
-      <WebLocaleProvider direction="rtl" locale="he">
+      <WebLocaleProvider direction={isRTLLanguage(lang) ? 'rtl' : 'ltr'} locale={lang}>
         {children}
       </WebLocaleProvider>
     );

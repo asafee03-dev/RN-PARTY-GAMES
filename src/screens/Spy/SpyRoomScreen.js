@@ -17,7 +17,8 @@ import { S } from '../../strings';
 import { colors, motion, radii, spacing, useGameTheme } from '../../theme';
 import { AppText, Badge, Button, Card, Icon, PlayerChip, Screen, TextField, TimerDisplay, feedback } from '../../ui';
 import { REPEAT_SPY_WEIGHT, pickFresh, remember, weightedSample } from '../../utils/random';
-import { loadContent } from '../../utils/contentCache';
+import { loadContentFor } from '../../utils/contentCache';
+import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { dealRoles } from '../../logic/spyLocal';
 import { serverNow, startSecondTicker, syncServerClock } from '../../utils/serverClock';
 
@@ -367,6 +368,10 @@ export default function SpyRoomScreen({ navigation, route }) {
     unsubscribeRef.current = onSnapshot(roomRef, (snapshot) => {
       if (snapshot.exists()) {
         const newRoom = { id: snapshot.id, ...snapshot.data() };
+        const me = currentPlayerNameRef.current;
+        if (me && (newRoom.players || []).some(p => p?.name === me)) {
+          registerPlayerLanguage('SpyRoom', snapshot.id, newRoom, me);
+        }
 
         // Sync game mode from room data
         if (newRoom.game_mode !== undefined && newRoom.game_mode !== null) {
@@ -525,7 +530,7 @@ export default function SpyRoomScreen({ navigation, route }) {
     try {
       if (currentGameMode === 'locations') {
         // Cached in memory and on the device
-        const locations = await loadContent('SpyLocation');
+        const locations = await loadContentFor('SpyLocation', roomLanguage(currentRoom));
         const valid = locations.filter(l => l && l.location && Array.isArray(l.roles) && l.roles.length > 0);
         if (valid.length === 0) {
           Alert.alert(S.common.error, S.spy.room.noLocations);
@@ -535,7 +540,7 @@ export default function SpyRoomScreen({ navigation, route }) {
         allLocationNames = locations.map(loc => loc.location).filter(loc => loc != null);
       } else {
         const words = [];
-        const wordDocs = await loadContent('WordCard');
+        const wordDocs = await loadContentFor('WordCard', roomLanguage(currentRoom));
         wordDocs.forEach((d) => {
           const w = d?.word;
           if (typeof w === 'string' && w.trim().length > 0) words.push(w.trim());
@@ -554,6 +559,7 @@ export default function SpyRoomScreen({ navigation, route }) {
 
     try {
       const roomDocRef = doc(db, 'SpyRoom', currentRoom.id);
+      let mismatch = [];
       const outcome = await runTransaction(db, async (transaction) => {
         const snap = await transaction.get(roomDocRef);
         if (!snap.exists()) return 'missing';
@@ -565,6 +571,9 @@ export default function SpyRoomScreen({ navigation, route }) {
         const allPlayers = (fresh.players || []).filter(p => p && p.name);
         const active = allPlayers.filter(p => p.active !== false);
         if (active.length < 3) return 'not_enough';
+        // Everyone must use the room's language
+        mismatch = findLanguageMismatch(fresh, active.map(p => p.name));
+        if (mismatch.length > 0) return 'language';
 
         // Spies are chosen among active players only; at most half of them
         const maxSpies = Math.max(1, Math.floor(active.length / 2));
@@ -620,6 +629,10 @@ export default function SpyRoomScreen({ navigation, route }) {
 
       if (outcome === 'not_enough') {
         Alert.alert(S.common.error, S.spy.room.needThree);
+        return;
+      }
+      if (outcome === 'language') {
+        alertLanguageMismatch(mismatch);
         return;
       }
       if (outcome === 'ok') {

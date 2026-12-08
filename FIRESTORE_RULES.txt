@@ -51,6 +51,13 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false; // Prevent modification of frequency topics
     }
+
+    // Word lists in other languages (WordCard_en, DrawWord_es, ...). Until
+    // these rules are deployed and a list exists, the app uses the Hebrew list.
+    match /{contentCollection}/{document=**} {
+      allow read: if contentCollection.matches('(WordCard|DrawWord|SpyLocation|FrequencyTopic)_(en|es)');
+      allow write: if false;
+    }
     
     // GameRoom (Alias Game)
     match /GameRoom/{roomId} {

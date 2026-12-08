@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { S } from '../../strings';
 
 export default function RivalsTimer({ 
   startTime, 
@@ -64,7 +65,7 @@ export default function RivalsTimer({
               {isLowTime ? '⚠️' : '⏰'}
             </Text>
             <Text style={[styles.label, isLowTime && styles.lowTimeLabel]}>
-              {phase === 'clue' ? 'זמן למרגל' : 'זמן למנחשים'}
+              {phase === 'clue' ? S.codenames.game.rivalsTimeClue : S.codenames.game.rivalsTimeGuess}
             </Text>
             <Text style={[styles.time, isLowTime && styles.lowTimeText]}>
               {formatTime(timeLeft)}

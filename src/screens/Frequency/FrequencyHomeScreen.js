@@ -4,7 +4,7 @@ import BannerAd from '../../components/shared/BannerAd';
 import { db } from '../../firebase';
 import { generateUniqueRoomCode } from '../../utils/roomManagement';
 import storage from '../../utils/storage';
-import { S } from '../../strings';
+import { S, getLanguage } from '../../strings';
 import { GameEntryLayout } from '../../ui';
 
 const PLAYER_COLORS = ["#F59E0B", "#EF4444", "#8B5CF6", "#10B981", "#3B82F6", "#EC4899", "#F97316", "#14B8A6"];
@@ -82,6 +82,9 @@ export default function FrequencyHomeScreen({ navigation, route }) {
       const roomData = {
         room_code: newRoomCode,
         host_name: playerName,
+        // The room's language is the host's; everyone must use it to start
+        language: getLanguage(),
+        player_languages: { [playerName]: getLanguage() },
         players: [{ name: playerName, score: 0, has_guessed: false, color: PLAYER_COLORS[0], active: true }],
         game_status: 'lobby',
         current_turn_index: 0,

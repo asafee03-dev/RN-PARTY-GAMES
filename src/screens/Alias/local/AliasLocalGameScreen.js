@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { S } from '../../../strings';
+import { S, getLanguage } from '../../../strings';
 import { colors, radii, spacing, useGameTheme } from '../../../theme';
 import { AppText, Badge, Button, Card, Icon, IconButton, PassPhone, Screen } from '../../../ui';
 import { dealTurnDeck, deckWordAt, TURN_DECK_SIZE } from '../../../logic/alias';
 import { uniqueBy } from '../../../utils/random';
-import { loadContent } from '../../../utils/contentCache';
+import { loadContentFor } from '../../../utils/contentCache';
 import * as L from '../../../logic/aliasLocal';
 import GameBoard from '../../../components/alias/GameBoard';
 import AliasTimer from '../../../components/alias/AliasTimer';
@@ -38,7 +38,7 @@ export default function AliasLocalGameScreen({ navigation, route }) {
     let active = true;
     (async () => {
       try {
-        const docs = await loadContent('WordCard');
+        const docs = await loadContentFor('WordCard', getLanguage());
         const words = [];
         docs.forEach((d) => {
           const w = d?.word;

@@ -1,5 +1,6 @@
 import * as Clipboard from 'expo-clipboard';
 import { Platform, Alert } from 'react-native';
+import { S } from '../strings';
 
 /**
  * Copy text to clipboard
@@ -11,12 +12,12 @@ export const copyToClipboard = async (text, successMessage = null) => {
   try {
     await Clipboard.setStringAsync(text);
     if (successMessage) {
-      Alert.alert('הצלחה', successMessage);
+      Alert.alert(S.common.success, successMessage);
     }
     return true;
   } catch (error) {
     console.error('Error copying to clipboard:', error);
-    Alert.alert('שגיאה', 'לא הצלחנו להעתיק');
+    Alert.alert(S.common.error, S.common.copyFailed);
     return false;
   }
 };
@@ -47,7 +48,7 @@ export const generateRoomLink = (roomCode, gameType = 'alias', inviter = '') => 
  * @returns {Promise<boolean>} - True if copy was successful
  */
 export const copyRoomCode = async (roomCode) => {
-  return await copyToClipboard(roomCode, `קוד החדר ${roomCode} הועתק`);
+  return await copyToClipboard(roomCode, S.common.roomCodeCopied(roomCode));
 };
 
 /**
@@ -58,6 +59,6 @@ export const copyRoomCode = async (roomCode) => {
  */
 export const copyRoomLink = async (roomCode, gameType = 'alias') => {
   const link = generateRoomLink(roomCode, gameType);
-  return await copyToClipboard(link, 'קישור החדר הועתק');
+  return await copyToClipboard(link, S.common.roomLinkCopied);
 };
 

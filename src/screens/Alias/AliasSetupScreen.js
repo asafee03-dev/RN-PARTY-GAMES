@@ -9,11 +9,17 @@ import { clearCurrentRoom, loadCurrentRoom, saveCurrentRoom } from '../../utils/
 import storage from '../../utils/storage';
 import { randomInt, shuffle } from '../../utils/random';
 import { syncServerClock } from '../../utils/serverClock';
-import { S } from '../../strings';
+import { S, STRINGS_BY_LANGUAGE } from '../../strings';
+import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage } from '../../utils/roomLanguage';
 import { colors, radii, spacing, touch, useGameTheme } from '../../theme';
 import { AppText, Button, Card, Icon, IconButton, PlayerChip, Screen, accessibleSurface, readableOn } from '../../ui';
 
 const TEAM_COLORS = ["#EF4444", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899", "#14B8A6", "#F97316"];
+
+// Was this team auto-named after the player ("Dana's team")? Checked in every
+// language, since whoever named it may have used another app language.
+const isPersonalTeamName = (teamName, playerName) =>
+  !!teamName && Object.values(STRINGS_BY_LANGUAGE).some((dict) => dict.alias.board.teamOf(playerName) === teamName);
 
 export default function AliasSetupScreen({ navigation, route }) {
   const theme = useGameTheme();
@@ -173,6 +179,7 @@ export default function AliasSetupScreen({ navigation, route }) {
         storage.getItem('playerName').then(savedName => {
           const currentPlayerName = playerName || savedName || '';
           setIsHost(roomData.host_name === currentPlayerName);
+          if (currentPlayerName) registerPlayerLanguage('GameRoom', snapshot.id, roomData, currentPlayerName);
         });
       } else {
         Alert.alert(S.alias.setup.error, S.alias.setup.roomDeleted);
@@ -234,7 +241,7 @@ export default function AliasSetupScreen({ navigation, route }) {
         });
         team.players.push(playerName);
         if (team.players.length === 1) {
-          team.name = `הקבוצה של ${playerName}`;
+          team.name = S.alias.board.teamOf(playerName);
         }
         return { teams };
       });
@@ -271,8 +278,8 @@ export default function AliasSetupScreen({ navigation, route }) {
           const beforeCount = t.players.length;
           t.players = t.players.filter(p => p !== playerName);
           // If team becomes empty and name was personalized, reset to default
-          if (t.players.length === 0 && beforeCount > 0 && t.name && t.name.startsWith('הקבוצה של ')) {
-            t.name = `קבוצה ${index + 1}`;
+          if (t.players.length === 0 && beforeCount > 0 && isPersonalTeamName(t.name, playerName)) {
+            t.name = S.alias.board.teamFallback(index + 1);
           }
         });
         return { teams };
@@ -312,7 +319,7 @@ export default function AliasSetupScreen({ navigation, route }) {
           TEAM_COLORS[newTeamIndex % TEAM_COLORS.length];
 
         teams.push({
-          name: `קבוצה ${newTeamIndex + 1}`,
+          name: S.alias.board.teamFallback(newTeamIndex + 1),
           color: selectedColor,
           players: [],
           position: 0,
@@ -367,6 +374,9 @@ export default function AliasSetupScreen({ navigation, route }) {
         if (teams.filter(t => t.players.length > 0).length < 2) return { error: 'min_teams' };
         const emptyIndex = teams.findIndex(t => t.players.length === 0);
         if (emptyIndex !== -1) return { error: 'empty_team', index: emptyIndex };
+        // Everyone on a team must use the room's language
+        const mismatch = findLanguageMismatch(fresh, teams.flatMap(t => t.players));
+        if (mismatch.length > 0) return { error: 'language', names: mismatch };
 
         // Random starting team (it used to be team 1 every game)
         const startingTurn = randomInt(teams.length);
@@ -390,6 +400,8 @@ export default function AliasSetupScreen({ navigation, route }) {
         Alert.alert(S.alias.setup.error, S.alias.setup.needTwoTeams);
       } else if (result.error === 'empty_team') {
         Alert.alert(S.alias.setup.error, S.alias.setup.emptyTeam(result.index + 1));
+      } else if (result.error === 'language') {
+        alertLanguageMismatch(result.names);
       }
       if (result.error && result.error !== 'started') {
         setIsStartingGame(false);

@@ -2,11 +2,11 @@
   "expo": {
     "name": "Party Games",
     "slug": "party-games-native",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "locales": {
       "he": "./locales/he.json",
-      "iw": "./locales/iw.json",
-      "en": "./locales/en.json"
+      "en": "./locales/en.json",
+      "es": "./locales/es.json"
     },
     "orientation": "portrait",
     "icon": "./assets/images/partygameslogo.png",
@@ -17,7 +17,8 @@
       "bundleIdentifier": "com.asafmanor.partygames",
       "supportsTablet": true,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleLocalizations": ["en", "he", "es"]
       },
       "associatedDomains": [
         "applinks:party-games-app.com",

@@ -1,0 +1,4 @@
+{
+  "ios": { "CFBundleDisplayName": "Party Games", "CFBundleName": "Party Games" },
+  "android": { "app_name": "Party Games" }
+}

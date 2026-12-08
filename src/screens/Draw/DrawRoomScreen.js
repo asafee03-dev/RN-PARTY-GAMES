@@ -154,7 +154,8 @@ export default function DrawRoomScreen({ navigation, route }) {
   const [brushSize, setBrushSize] = useState(3);
   const [localStrokes, setLocalStrokes] = useState([]);
   // Space available for the canvas (measured), so it fits every screen size
-  const [canvasArea, setCanvasArea] = useState({ width: 0, height: 0 });
+  const [canvasArea, setCanvasArea] = useState({ width: 0, height: 0, drawer: false });
+  const [drawerSheet, setDrawerSheet] = useState({ key: null, width: 0 });
   const [guessInput, setGuessInput] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -1056,6 +1057,24 @@ export default function DrawRoomScreen({ navigation, route }) {
     return room.players[room.current_turn_index]?.name || '';
   };
 
+  // Drawer's sheet: sized from a measurement of the drawer layout, then kept
+  // one size for the whole turn. It never grows mid-turn (late banner ad,
+  // keyboard...) and only shrinks if the space really got smaller.
+  const drawerTurnKey = room && room.game_status === 'playing' && !room.show_round_summary && isMyTurn()
+    ? String(room.turn_start_time || 'turn')
+    : null;
+  const drawerFit = drawerTurnKey && canvasArea.drawer && canvasArea.width > 0
+    ? fitSheetWidth(canvasArea.width, canvasArea.height - FRAME_Y)
+    : 0;
+  useEffect(() => {
+    if (!drawerTurnKey) return;
+    setDrawerSheet((prev) => {
+      if (prev.key !== drawerTurnKey) return { key: drawerTurnKey, width: drawerFit };
+      if (drawerFit > 0 && (prev.width === 0 || drawerFit < prev.width)) return { key: drawerTurnKey, width: drawerFit };
+      return prev;
+    });
+  }, [drawerTurnKey, drawerFit]);
+
   if (error) {
     return (
       <Screen contentStyle={styles.centered}>
@@ -1148,12 +1167,9 @@ export default function DrawRoomScreen({ navigation, route }) {
   // and the (3:4 portrait) sheet takes the space that is left. The rows around
   // it keep a fixed size during the turn, so the sheet never resizes mid-turn.
   const drawerMode = !!(iAmDrawing && room.game_status === 'playing' && !room.show_round_summary);
-  const canvasWidth = canvasArea.width > 0
-    ? Math.max(120, Math.floor(Math.min(
-      canvasArea.width - FRAME_X,
-      (drawerMode ? canvasArea.height - FRAME_Y : MAX_GUESSER_CANVAS_HEIGHT) / SHEET_ASPECT
-    )))
-    : 0;
+  const canvasWidth = drawerMode
+    ? (drawerSheet.key === drawerTurnKey ? drawerSheet.width : 0)
+    : (canvasArea.width > 0 ? fitSheetWidth(canvasArea.width, MAX_GUESSER_CANVAS_HEIGHT) : 0);
 
   return (
     <Screen
@@ -1247,6 +1263,14 @@ export default function DrawRoomScreen({ navigation, route }) {
                   {room.current_word}
                 </AppText>
               </View>
+              {drawerMode && room.turn_start_time ? (
+                <Timer
+                  duration={60}
+                  startTime={room.turn_start_time}
+                  onTimeUp={handleTimerExpiration}
+                  inline={true}
+                />
+              ) : null}
               <IconButton icon="undo" label={S.draw.room.undo} onPress={handleUndo} disabled={localStrokes.length === 0} />
               <IconButton icon="trash" label={S.draw.room.clear} onPress={handleClearAll} disabled={localStrokes.length === 0} />
             </View>
@@ -1259,7 +1283,8 @@ export default function DrawRoomScreen({ navigation, route }) {
             </View>
           )}
 
-          {room.turn_start_time && !room.show_round_summary && (
+          {/* Drawer: the timer sits in the word bar, so the sheet gets that row too */}
+          {room.turn_start_time && !room.show_round_summary && !(drawerMode && room.current_word) && (
             <Timer
               duration={60}
               startTime={room.turn_start_time}
@@ -1273,7 +1298,9 @@ export default function DrawRoomScreen({ navigation, route }) {
             style={drawerMode ? styles.canvasAreaFill : styles.canvasArea}
             onLayout={(e) => {
               const { width, height } = e.nativeEvent.layout;
-              setCanvasArea((prev) => (prev.width === width && prev.height === height ? prev : { width, height }));
+              setCanvasArea((prev) => (prev.width === width && prev.height === height && prev.drawer === drawerMode
+                ? prev
+                : { width, height, drawer: drawerMode }));
             }}
           >
             {canvasWidth > 0 ? (
@@ -1698,6 +1725,9 @@ const MAX_GUESSER_CANVAS_HEIGHT = Math.min(800, WINDOW.height * 0.62);
 // canvasFrame padding + borders around the sheet
 const FRAME_X = 2 * (4 + 3);
 const FRAME_Y = 4 + 4 + 3 + 7;
+// Widest 3:4 sheet that fits in this space (frame included)
+const fitSheetWidth = (areaWidth, maxSheetHeight) =>
+  Math.max(120, Math.floor(Math.min(areaWidth - FRAME_X, maxSheetHeight / SHEET_ASPECT)));
 
 const styles = StyleSheet.create({
   flex: {

@@ -2,7 +2,6 @@ import Constants from 'expo-constants';
 import React from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { AdEventType, BannerAdSize, InterstitialAd, BannerAd as RNBannerAd } from 'react-native-google-mobile-ads';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BANNER_AD_UNIT_ID, INTERSTITIAL_AD_UNIT_ID } from '../../constants/adsConfig';
 
 /**
@@ -32,7 +31,6 @@ export function areAdsEnabled(): boolean {
  * Returns null silently when ads are disabled (Expo Go, or config disabled).
  */
 export default function BannerAd() {
-  const insets = useSafeAreaInsets();
   const adsEnabled = areAdsEnabled();
 
   // Silently return null if ads are disabled
@@ -41,7 +39,8 @@ export default function BannerAd() {
   }
 
   return (
-    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+    // The bottom safe area comes from <Screen>'s footer slot, so it isn't added twice here
+    <View style={styles.container}>
       <RNBannerAd
         unitId={BANNER_AD_UNIT_ID}
         size={BannerAdSize.BANNER}
@@ -59,6 +58,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'transparent',
     paddingTop: 8,
+    paddingBottom: 4,
+    // Space for the 320x50 banner is reserved before it loads, so the screen
+    // above (e.g. the Draw sheet) doesn't shrink when the ad arrives
+    minHeight: 50 + 8 + 4,
   },
 });
 

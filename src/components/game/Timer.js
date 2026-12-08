@@ -12,8 +12,9 @@ import { secondsLeft, startSecondTicker } from '../../utils/serverClock';
  * @param {number} startTime - Timestamp when timer started (serverNow() clock)
  * @param {function} onTimeUp - Callback when timer reaches 0
  * @param {boolean} compact - Whether to show compact display
+ * @param {boolean} inline - Small pill with no progress bar, for a header row
  */
-export default function Timer({ duration, startTime, onTimeUp, compact = false }) {
+export default function Timer({ duration, startTime, onTimeUp, compact = false, inline = false }) {
   const [displayTime, setDisplayTime] = useState(duration);
   const hasCalledTimeUpRef = useRef(false);
 
@@ -52,10 +53,10 @@ export default function Timer({ duration, startTime, onTimeUp, compact = false }
       remaining={displayTime}
       total={duration}
       warnAt={10}
-      compact={false}
+      compact={inline}
       label={S.common.timeLeft}
-      warningLabel={S.common.hurry}
-      style={compact ? styles.compact : null}
+      warningLabel={inline ? undefined : S.common.hurry}
+      style={inline ? styles.inline : compact ? styles.compact : null}
     />
   );
 }
@@ -63,5 +64,8 @@ export default function Timer({ duration, startTime, onTimeUp, compact = false }
 const styles = StyleSheet.create({
   compact: {
     paddingVertical: 6,
+  },
+  inline: {
+    paddingHorizontal: 10,
   },
 });

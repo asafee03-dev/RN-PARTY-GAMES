@@ -1,8 +1,13 @@
 {
   "expo": {
-    "name": "משחקי הכיף",
+    "name": "Party Games",
     "slug": "party-games-native",
     "version": "1.4.0",
+    "locales": {
+      "he": "./locales/he.json",
+      "iw": "./locales/iw.json",
+      "en": "./locales/en.json"
+    },
     "orientation": "portrait",
     "icon": "./assets/images/partygameslogo.png",
     "scheme": "partygames",

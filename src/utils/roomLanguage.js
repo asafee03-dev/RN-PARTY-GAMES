@@ -1,4 +1,4 @@
-import { Alert } from 'react-native';
+import { Alert, Platform } from 'react-native';
 import { FieldPath, doc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { S, getLanguage } from '../strings';
@@ -28,7 +28,17 @@ export async function registerPlayerLanguage(collectionName, roomId, room, name)
   }
 }
 
-/** The host's alert when someone uses a different language. */
+/**
+ * The host's alert when someone uses a different language. On web,
+ * react-native-web's Alert.alert does nothing, so use the browser dialog.
+ */
 export function alertLanguageMismatch(names) {
+  console.warn('⚠️ [LANG] Start blocked, different language:', names.join(', '));
+  if (Platform.OS === 'web') {
+    if (typeof window !== 'undefined') window.alert(`${S.language.mismatchTitle}
+
+${S.language.mismatch(names)}`);
+    return;
+  }
   Alert.alert(S.language.mismatchTitle, S.language.mismatch(names));
 }

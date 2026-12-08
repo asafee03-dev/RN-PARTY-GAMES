@@ -12,7 +12,7 @@ import { atomicPlayerJoin } from '../../utils/playerJoin';
 import storage from '../../utils/storage';
 import { pickForGame, pickRandom } from '../../utils/random';
 import { loadContentFor } from '../../utils/contentCache';
-import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
+import { alertLanguageMismatch, canEnterRoomLanguage, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { saveCurrentRoom, loadCurrentRoom, clearCurrentRoom } from '../../utils/navigationState';
 import { setupGameEndDeletion, setupAllAutoDeletions } from '../../utils/roomManagement';
 import { showInterstitialIfAvailable } from '../../utils/interstitialAd';
@@ -225,6 +225,13 @@ export default function FrequencyRoomScreen({ navigation, route }) {
       }
       
       const roomData = { id: roomSnap.id, ...roomSnap.data() };
+
+      // Only players using the room's language can enter
+      if (!canEnterRoomLanguage(roomData)) {
+        await clearCurrentRoom();
+        navigation.navigate('FrequencyHome');
+        return;
+      }
       console.log('✅ Room loaded successfully:', roomData.id, 'with code:', roomData.room_code);
 
       // Get player name from storage

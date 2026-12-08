@@ -38,6 +38,8 @@ const es = {
     title: 'Elegir idioma',
     hint: 'La app se reiniciará en el idioma que elijas',
     mismatchTitle: 'No todos usan el mismo idioma',
+    roomMismatchTitle: 'Esta sala usa otro idioma',
+    roomMismatch: (name) => `Esta sala está en ${name}. Para unirte, cambia el idioma de la app a ${name}.`,
     mismatch: (names) => `${names.join(', ')} ${names.length === 1 ? 'usa' : 'usan'} otro idioma. Para empezar, todos los jugadores deben usar el mismo idioma.`,
   },
 

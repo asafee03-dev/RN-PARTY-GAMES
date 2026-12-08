@@ -18,7 +18,7 @@ import { colors, motion, radii, spacing, useGameTheme } from '../../theme';
 import { AppText, Badge, Button, Card, Icon, PlayerChip, Screen, TextField, TimerDisplay, feedback } from '../../ui';
 import { REPEAT_SPY_WEIGHT, pickFresh, remember, weightedSample } from '../../utils/random';
 import { loadContentFor } from '../../utils/contentCache';
-import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
+import { alertLanguageMismatch, canEnterRoomLanguage, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { dealRoles } from '../../logic/spyLocal';
 import { serverNow, startSecondTicker, syncServerClock } from '../../utils/serverClock';
 
@@ -258,6 +258,13 @@ export default function SpyRoomScreen({ navigation, route }) {
       }
       
       const roomData = { id: roomSnap.id, ...roomSnap.data() };
+
+      // Only players using the room's language can enter
+      if (!canEnterRoomLanguage(roomData)) {
+        await clearCurrentRoom();
+        navigation.navigate('SpyHome');
+        return;
+      }
       console.log('✅ Room loaded successfully:', roomData.id, 'with code:', roomData.room_code);
 
       // Get player name from storage (needed early for host checks)

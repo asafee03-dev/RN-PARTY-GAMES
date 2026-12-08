@@ -1,8 +1,8 @@
 import { Alert, Platform } from 'react-native';
 import { FieldPath, doc, updateDoc } from 'firebase/firestore';
 import { db } from '../firebase';
-import { S, getLanguage } from '../strings';
-import { needsLanguageUpdate } from './roomLanguageCore';
+import { LANGUAGE_NAMES, S, getLanguage } from '../strings';
+import { needsLanguageUpdate, roomLanguage } from './roomLanguageCore';
 
 export { findLanguageMismatch, playerLanguage, roomLanguage } from './roomLanguageCore';
 
@@ -28,17 +28,36 @@ export async function registerPlayerLanguage(collectionName, roomId, room, name)
   }
 }
 
+const showAlert = (title, message) => {
+  if (Platform.OS === 'web') {
+    if (typeof window !== 'undefined') window.alert(`${title}
+
+${message}`);
+    return;
+  }
+  Alert.alert(title, message);
+};
+
 /**
- * The host's alert when someone uses a different language. On web,
+ * Checked when entering a room: a player can only join a room in their app
+ * language. Otherwise shows an error (in the player's language, naming the
+ * room's language) and returns false; the caller then leaves the room screen.
+ */
+export function canEnterRoomLanguage(room) {
+  const lang = roomLanguage(room);
+  if (lang === getLanguage()) return true;
+  console.warn(`⚠️ [LANG] Room is in ${lang}, app is in ${getLanguage()} - not joining`);
+  const name = LANGUAGE_NAMES[lang] || lang;
+  showAlert(S.language.roomMismatchTitle, S.language.roomMismatch(name));
+  return false;
+}
+
+/**
+ * The host's alert when someone uses a different language (fallback for
+ * players on older app versions, who aren't checked when they join). On web,
  * react-native-web's Alert.alert does nothing, so use the browser dialog.
  */
 export function alertLanguageMismatch(names) {
   console.warn('⚠️ [LANG] Start blocked, different language:', names.join(', '));
-  if (Platform.OS === 'web') {
-    if (typeof window !== 'undefined') window.alert(`${S.language.mismatchTitle}
-
-${S.language.mismatch(names)}`);
-    return;
-  }
-  Alert.alert(S.language.mismatchTitle, S.language.mismatch(names));
+  showAlert(S.language.mismatchTitle, S.language.mismatch(names));
 }

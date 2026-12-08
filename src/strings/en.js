@@ -38,6 +38,8 @@ const en = {
     title: 'Choose language',
     hint: 'The app will restart in the language you choose',
     mismatchTitle: 'Not everyone uses the same language',
+    roomMismatchTitle: 'This room uses another language',
+    roomMismatch: (name) => `This room is in ${name}. To join, switch the app language to ${name}.`,
     mismatch: (names) => `${names.join(', ')} ${names.length === 1 ? 'is' : 'are'} using a different language. To start, all players need to use the same language.`,
   },
 

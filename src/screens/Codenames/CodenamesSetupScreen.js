@@ -10,7 +10,7 @@ import { doc, getDoc, onSnapshot, query, collection, where, getDocs, runTransact
 import storage from '../../utils/storage';
 import { shuffle } from '../../utils/random';
 import { loadContentFor } from '../../utils/contentCache';
-import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
+import { alertLanguageMismatch, canEnterRoomLanguage, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { S } from '../../strings';
 import { colors, radii, spacing, useGameTheme } from '../../theme';
 import { AppText, Badge, Button, Card, Icon, PlayerChip, Screen } from '../../ui';
@@ -111,6 +111,13 @@ export default function CodenamesSetupScreen({ navigation, route }) {
       }
       
       const existingRoom = { id: snapshot.id, ...snapshot.data() };
+
+      // Only players using the room's language can enter
+      if (!canEnterRoomLanguage(existingRoom)) {
+        await clearCurrentRoom();
+        navigation.navigate('CodenamesHome');
+        return;
+      }
       console.log('✅ Room loaded successfully:', existingRoom.id, 'with code:', existingRoom.room_code);
 
       // Check if player is already in the room

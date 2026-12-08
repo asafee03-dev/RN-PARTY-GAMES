@@ -10,7 +10,7 @@ import storage from '../../utils/storage';
 import { randomInt, shuffle } from '../../utils/random';
 import { syncServerClock } from '../../utils/serverClock';
 import { S, STRINGS_BY_LANGUAGE } from '../../strings';
-import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage } from '../../utils/roomLanguage';
+import { alertLanguageMismatch, canEnterRoomLanguage, findLanguageMismatch, registerPlayerLanguage } from '../../utils/roomLanguage';
 import { colors, radii, spacing, touch, useGameTheme } from '../../theme';
 import { AppText, Button, Card, Icon, IconButton, PlayerChip, Screen, accessibleSurface, readableOn } from '../../ui';
 
@@ -147,6 +147,13 @@ export default function AliasSetupScreen({ navigation, route }) {
       }
 
       const roomData = { id: roomSnap.id, ...roomSnap.data() };
+
+      // Only players using the room's language can enter
+      if (!canEnterRoomLanguage(roomData)) {
+        await clearCurrentRoom();
+        navigation.navigate('AliasHome');
+        return;
+      }
       setRoom(roomData);
 
       // Check if current player is host

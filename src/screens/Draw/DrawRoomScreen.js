@@ -19,7 +19,7 @@ import { getActingHostName, getFirstActiveIndex, getNextActiveIndex, markPlayerI
 import { serverNow, syncServerClock } from '../../utils/serverClock';
 import { pickForGame, pickRandom } from '../../utils/random';
 import { loadContentFor } from '../../utils/contentCache';
-import { alertLanguageMismatch, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
+import { alertLanguageMismatch, canEnterRoomLanguage, findLanguageMismatch, registerPlayerLanguage, roomLanguage } from '../../utils/roomLanguage';
 import { createCoalescingQueue } from '../../logic/draw';
 
 const WINNING_SCORE = 12;
@@ -571,6 +571,13 @@ export default function DrawRoomScreen({ navigation, route }) {
       const roomSnap = querySnapshot.docs[0];
       
       const roomData = { id: roomSnap.id, ...roomSnap.data() };
+
+      // Only players using the room's language can enter
+      if (!canEnterRoomLanguage(roomData)) {
+        await clearCurrentRoom();
+        navigation.navigate('DrawHome');
+        return;
+      }
       console.log('✅ Room loaded successfully:', roomData.id, 'with code:', roomData.room_code);
 
       // Get player name from storage

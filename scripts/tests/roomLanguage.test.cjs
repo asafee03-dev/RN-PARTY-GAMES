@@ -27,3 +27,15 @@ test('room language: write only when the stored language is missing or different
   assert(needsLanguageUpdate(room, 'Avi', 'he'), 'missing -> write (even hebrew)');
   assert(!needsLanguageUpdate(null, 'Avi', 'he'), 'no room yet -> no write');
 });
+
+// Hebrew rooms (and rooms from older app versions) must always read the Hebrew lists
+const { contentCollectionFor } = require(path.join(ROOT, 'src/utils/contentCacheCore.js'));
+test('room language: Hebrew and legacy rooms read the base (Hebrew) collections', () => {
+  for (const name of ['WordCard', 'DrawWord', 'SpyLocation', 'FrequencyTopic']) {
+    eq(contentCollectionFor(name, roomLanguage({ language: 'he' })), name, `${name} he`);
+    eq(contentCollectionFor(name, roomLanguage({})), name, `${name} legacy room`);
+    eq(contentCollectionFor(name, roomLanguage(undefined)), name, `${name} no room`);
+    eq(contentCollectionFor(name, roomLanguage({ language: 'en' })), `${name}_en`, `${name} en`);
+    eq(contentCollectionFor(name, roomLanguage({ language: 'es' })), `${name}_es`, `${name} es`);
+  }
+});

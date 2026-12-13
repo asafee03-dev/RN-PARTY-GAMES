@@ -16,6 +16,7 @@ import { alertLanguageMismatch, canEnterRoomLanguage, findLanguageMismatch, regi
 import { saveCurrentRoom, loadCurrentRoom, clearCurrentRoom } from '../../utils/navigationState';
 import { setupGameEndDeletion, setupAllAutoDeletions } from '../../utils/roomManagement';
 import { showInterstitialIfAvailable } from '../../utils/interstitialAd';
+import { isNewReset, showAdAfterDialogClosed } from '../../utils/resetAd';
 import { S } from '../../strings';
 import { colors, radii, spacing, useGameTheme } from '../../theme';
 import { AppText, Badge, Button, Card, Dialog, Icon, PlayerChip, Screen, feedback } from '../../ui';
@@ -201,7 +202,7 @@ export default function FrequencyRoomScreen({ navigation, route }) {
   const isSubmittingGuess = useRef(false);
   const unsubscribeRef = useRef(null);
   const autoDeletionCleanupRef = useRef({ cancelGameEnd: () => {}, cancelEmptyRoom: () => {}, cancelAge: () => {} });
-  const lastResetTriggerRef = useRef(null); // Track last reset trigger to show ad once per reset
+  const lastResetTriggerRef = useRef(undefined); // Track last reset trigger to show ad once per reset
   const isFinalizingRound = useRef(false);
   const currentPlayerNameRef = useRef(''); // Latest name for use inside the long-lived snapshot listener
 
@@ -466,15 +467,10 @@ export default function FrequencyRoomScreen({ navigation, route }) {
         
         // Handle reset trigger for showing ad to all players (non-host)
         // Show ad AFTER state has been updated to lobby (all players are on lobby screen)
-        if (newRoom.reset_triggered_at && 
-            newRoom.reset_triggered_at !== lastResetTriggerRef.current &&
+        if (isNewReset(lastResetTriggerRef, newRoom.reset_triggered_at) &&
             newRoom.game_status === 'lobby' &&
             newRoom.host_name !== currentPlayerNameRef.current) {
-          lastResetTriggerRef.current = newRoom.reset_triggered_at;
-          // Show ad to non-host players - they're already on lobby screen
-          showInterstitialIfAvailable(() => {
-            // Ad closed, continue normally
-          });
+          showAdAfterDialogClosed();
         }
         
         // Firestore delivers snapshots for a single document in order, and
@@ -896,9 +892,7 @@ export default function FrequencyRoomScreen({ navigation, route }) {
       }, 100);
 
       // Show ad AFTER state is updated - all players are now on lobby screen
-      showInterstitialIfAvailable(() => {
-        // Ad closed, continue normally
-      });
+      showAdAfterDialogClosed();
     } catch (error) {
       console.error('Error resetting game:', error);
       setForceCloseModal(false);

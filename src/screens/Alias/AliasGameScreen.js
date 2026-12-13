@@ -16,6 +16,7 @@ import storage from '../../utils/storage';
 import { saveCurrentRoom, loadCurrentRoom, clearCurrentRoom } from '../../utils/navigationState';
 import { setupGameEndDeletion, setupAllAutoDeletions } from '../../utils/roomManagement';
 import { showInterstitialIfAvailable } from '../../utils/interstitialAd';
+import { isNewReset, showAdAfterDialogClosed } from '../../utils/resetAd';
 import { serverNow, syncServerClock } from '../../utils/serverClock';
 import { shuffle, uniqueBy } from '../../utils/random';
 import { loadContentFor } from '../../utils/contentCache';
@@ -63,7 +64,7 @@ export default function AliasGameScreen({ navigation, route }) {
   const previousTurnRef = useRef(null); // Track previous turn to detect full round completion
   const unsubscribeRef = useRef(null);
   const autoDeletionCleanupRef = useRef({ cancelGameEnd: () => {}, cancelEmptyRoom: () => {}, cancelAge: () => {} });
-  const lastResetTriggerRef = useRef(null); // Track last reset trigger to show ad once per reset
+  const lastResetTriggerRef = useRef(undefined); // Track last reset trigger to show ad once per reset
   const latestRoomRef = useRef(null); // Latest room for timer callbacks / listener (avoids stale closures)
   const playerNameRef = useRef('');
   const cardsRef = useRef([]);
@@ -270,15 +271,10 @@ export default function AliasGameScreen({ navigation, route }) {
         // Handle reset trigger for showing ad to all players (non-host)
         // Handle reset trigger for showing ad to all players (non-host)
         // Show ad AFTER state has been updated to setup (all players are on setup screen)
-        if (roomData.reset_triggered_at && 
-            roomData.reset_triggered_at !== lastResetTriggerRef.current &&
+        if (isNewReset(lastResetTriggerRef, roomData.reset_triggered_at) &&
             roomData.game_status === 'setup' &&
             roomData.host_name !== playerNameRef.current) {
-          lastResetTriggerRef.current = roomData.reset_triggered_at;
-          // Show ad to non-host players - they're already on setup screen
-          showInterstitialIfAvailable(() => {
-            // Ad closed, continue normally - navigation to setup will happen via useEffect
-          });
+          showAdAfterDialogClosed();
         }
         
         // Handle state updates - match old version's exact logic
@@ -734,9 +730,7 @@ export default function AliasGameScreen({ navigation, route }) {
       navigation.replace('AliasSetup', { roomCode });
 
       // Show ad AFTER state is updated - all players are now on setup screen
-      showInterstitialIfAvailable(() => {
-        // Ad closed, continue normally
-      });
+      showAdAfterDialogClosed();
     } catch (error) {
       console.error('❌ Error resetting game:', error);
       Alert.alert(S.alias.game.error, S.alias.game.resetFailed);

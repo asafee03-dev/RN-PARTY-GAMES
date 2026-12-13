@@ -11,6 +11,7 @@ import UnifiedTopBar from '../../components/shared/UnifiedTopBar';
 import { db } from '../../firebase';
 import { clearCurrentRoom, loadCurrentRoom, saveCurrentRoom } from '../../utils/navigationState';
 import { showInterstitialIfAvailable } from '../../utils/interstitialAd';
+import { isNewReset, showAdAfterDialogClosed } from '../../utils/resetAd';
 import storage from '../../utils/storage';
 import { S } from '../../strings';
 import { colors, radii, spacing, useGameTheme } from '../../theme';
@@ -172,7 +173,7 @@ export default function DrawRoomScreen({ navigation, route }) {
   const currentPlayerNameRef = useRef(currentPlayerName);
   const autoDeletionCleanupRef = useRef({ cancelGameEnd: () => {}, cancelEmptyRoom: () => {}, cancelAge: () => {} });
   const isContinuingRoundRef = useRef(false);
-  const lastResetTriggerRef = useRef(null); // Track last reset trigger to show ad once per reset
+  const lastResetTriggerRef = useRef(undefined); // Track last reset trigger to show ad once per reset
   const isEndingRoundRef = useRef(false);
   const isSubmittingGuessRef = useRef(false);
   // Drawing writes are serialized so strokes are stored in the order drawn;
@@ -372,12 +373,9 @@ export default function DrawRoomScreen({ navigation, route }) {
         }
         // Handle reset trigger for showing ad to all players (non-host)
         // Show ad AFTER state has been updated to lobby (all players are on lobby screen)
-        if (newRoom.reset_triggered_at && 
-            newRoom.reset_triggered_at !== lastResetTriggerRef.current &&
+        if (isNewReset(lastResetTriggerRef, newRoom.reset_triggered_at) &&
             newRoom.game_status === 'lobby' &&
             newRoom.host_name !== playerName) {
-          lastResetTriggerRef.current = newRoom.reset_triggered_at;
-          // Show ad to non-host players - they're already on lobby screen
           showAdAfterDialogClosed();
         }
         
@@ -1712,15 +1710,6 @@ export default function DrawRoomScreen({ navigation, route }) {
     </Screen>
   );
 }
-
-// The "game over" dialog is a native Modal. On iOS, presenting the full-screen
-// ad while that Modal is still closing can leave an invisible Modal on top of
-// the screen, which swallows every touch (no drawing, scrolling or guesses in
-// the next game). So the ad waits until the dialog has closed.
-const DIALOG_CLOSE_MS = 900;
-const showAdAfterDialogClosed = () => {
-  setTimeout(() => showInterstitialIfAvailable(() => {}), DIALOG_CLOSE_MS);
-};
 
 // Crayon box - same colors as before, with names for screen readers
 const CRAYONS = [

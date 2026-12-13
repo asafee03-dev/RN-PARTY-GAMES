@@ -11,6 +11,7 @@ import storage from '../../utils/storage';
 import { saveCurrentRoom, loadCurrentRoom, clearCurrentRoom } from '../../utils/navigationState';
 import { setupGameEndDeletion, setupAllAutoDeletions } from '../../utils/roomManagement';
 import { showInterstitialIfAvailable } from '../../utils/interstitialAd';
+import { isNewReset, showAdAfterDialogClosed } from '../../utils/resetAd';
 import { getActivePlayers, getActingHostName, markPlayerInactive } from '../../utils/gameSync';
 import Animated, { FlipInEasyY, useReducedMotion } from 'react-native-reanimated';
 import { S } from '../../strings';
@@ -72,7 +73,7 @@ export default function SpyRoomScreen({ navigation, route }) {
   const timerInterval = useRef(null);
   const unsubscribeRef = useRef(null);
   const autoDeletionCleanupRef = useRef({ cancelGameEnd: () => {}, cancelEmptyRoom: () => {}, cancelAge: () => {} });
-  const lastResetTriggerRef = useRef(null); // Track last reset trigger to show ad once per reset
+  const lastResetTriggerRef = useRef(undefined); // Track last reset trigger to show ad once per reset
   const latestRoomRef = useRef(null); // Latest room for timers/listeners (avoids stale closures)
   const currentPlayerNameRef = useRef('');
   const isEndingGameRef = useRef(false);
@@ -386,15 +387,10 @@ export default function SpyRoomScreen({ navigation, route }) {
         }
         
         // Handle reset trigger for showing ad to all players (non-host)
-        if (newRoom.reset_triggered_at && 
-            newRoom.reset_triggered_at !== lastResetTriggerRef.current &&
+        if (isNewReset(lastResetTriggerRef, newRoom.reset_triggered_at) &&
             newRoom.game_status === 'lobby' &&
             newRoom.host_name !== currentPlayerNameRef.current) {
-          lastResetTriggerRef.current = newRoom.reset_triggered_at;
-          // Show ad to non-host players when host resets
-          showInterstitialIfAvailable(() => {
-            // Ad closed, continue normally
-          });
+          showAdAfterDialogClosed();
         }
         
         setRoom(prevRoom => {
@@ -855,9 +851,7 @@ export default function SpyRoomScreen({ navigation, route }) {
       console.log('✅ Game reset successfully - all state cleared');
 
       // Show ad AFTER state is updated - all players are now on lobby screen
-      showInterstitialIfAvailable(() => {
-        // Ad closed, continue normally
-      });
+      showAdAfterDialogClosed();
     } catch (error) {
       console.error('❌ Error resetting game:', error);
       Alert.alert(S.common.error, S.spy.room.resetFailed);

@@ -19,7 +19,8 @@ import { GRID, GRID_HEIGHT, SHEET_ASPECT, sheetHeight, toGridPoint } from './she
  *
  * props: strokes, onStrokeComplete(stroke), canDraw, color, brushSize (px on a
  * ~360px phone canvas, converted to grid units), toolType, width (px; the
- * height is width * 4/3)
+ * height is width * 4/3), onTouchActiveChange(bool) - true while a finger is
+ * on the sheet, so the screen can stop scrolling only during that time
  */
 export { GRID, GRID_HEIGHT, SHEET_ASPECT };
 export const STROKE_VERSION = 2;
@@ -53,6 +54,7 @@ export default function DrawCanvas({
   brushSize = 3,
   toolType = 'pencil',
   width = 300,
+  onTouchActiveChange,
 }) {
   const height = sheetHeight(width);
   const [currentPath, setCurrentPath] = useState(null);
@@ -60,7 +62,8 @@ export default function DrawCanvas({
   const drawingRef = useRef(false);
   // The PanResponder is created once, so it reads the latest props from a ref
   const latest = useRef({});
-  latest.current = { canDraw, color, brushSize, toolType, width, onStrokeComplete };
+  latest.current = { canDraw, color, brushSize, toolType, width, onStrokeComplete, onTouchActiveChange };
+  const setTouchActive = (active) => latest.current.onTouchActiveChange?.(active);
 
   // Turn ended / tool disabled mid-stroke: drop the unfinished stroke
   useEffect(() => {
@@ -103,6 +106,7 @@ export default function DrawCanvas({
           setCurrentPath({ ...strokeStyle(), path: pointsToPath(pointsRef.current) });
         },
         onPanResponderRelease: () => {
+          setTouchActive(false);
           if (!drawingRef.current) return;
           drawingRef.current = false;
           const points = pointsRef.current;
@@ -113,6 +117,7 @@ export default function DrawCanvas({
           latest.current.onStrokeComplete?.({ v: STROKE_VERSION, path: pointsToPath(points), color: c, width, points: [] });
         },
         onPanResponderTerminate: () => {
+          setTouchActive(false);
           drawingRef.current = false;
           pointsRef.current = [];
           setCurrentPath(null);
@@ -127,6 +132,9 @@ export default function DrawCanvas({
     <View
       style={[styles.sheet, { width, height }, canDraw && styles.drawing]}
       {...(canDraw ? panResponder.panHandlers : {})}
+      onTouchStart={canDraw ? () => setTouchActive(true) : undefined}
+      onTouchEnd={canDraw ? () => setTouchActive(false) : undefined}
+      onTouchCancel={canDraw ? () => setTouchActive(false) : undefined}
     >
       <Svg width={width} height={height} viewBox={`0 0 ${GRID} ${GRID_HEIGHT}`} pointerEvents="none">
         <G>

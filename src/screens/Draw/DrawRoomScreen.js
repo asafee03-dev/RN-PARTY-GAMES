@@ -156,6 +156,8 @@ export default function DrawRoomScreen({ navigation, route }) {
   // Space available for the canvas (measured), so it fits every screen size
   const [canvasArea, setCanvasArea] = useState({ width: 0, height: 0, drawer: false });
   const [drawerSheet, setDrawerSheet] = useState({ key: null, width: 0 });
+  const [canvasTouched, setCanvasTouched] = useState(false); // finger on the canvas: screen doesn't scroll
+  const hasDrawnRef = useRef(false); // the drawer drew this turn: the sheet keeps its size
   const [guessInput, setGuessInput] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -376,9 +378,7 @@ export default function DrawRoomScreen({ navigation, route }) {
             newRoom.host_name !== playerName) {
           lastResetTriggerRef.current = newRoom.reset_triggered_at;
           // Show ad to non-host players - they're already on lobby screen
-          showInterstitialIfAvailable(() => {
-            // Ad closed, continue normally
-          });
+          showAdAfterDialogClosed();
         }
         
         // Check if current player is still in the room
@@ -960,9 +960,7 @@ export default function DrawRoomScreen({ navigation, route }) {
       }, 100);
 
       // Show ad AFTER state is updated - all players are now on lobby screen
-      showInterstitialIfAvailable(() => {
-        // Ad closed, continue normally
-      });
+      showAdAfterDialogClosed();
     } catch (error) {
       console.error('Error resetting game:', error);
       Alert.alert(S.common.error, S.draw.room.resetFailed);
@@ -1057,9 +1055,10 @@ export default function DrawRoomScreen({ navigation, route }) {
     return room.players[room.current_turn_index]?.name || '';
   };
 
-  // Drawer's sheet: sized from a measurement of the drawer layout, then kept
-  // one size for the whole turn. It never grows mid-turn (late banner ad,
-  // keyboard...) and only shrinks if the space really got smaller.
+  // Drawer's sheet: as big as the space between the word bar and the tools.
+  // Until the first stroke it follows the measured space (so a first, too-small
+  // measurement can't stick); after that it keeps its size for the turn and
+  // only shrinks if the space really got smaller.
   const drawerTurnKey = room && room.game_status === 'playing' && !room.show_round_summary && isMyTurn()
     ? String(room.turn_start_time || 'turn')
     : null;
@@ -1070,10 +1069,19 @@ export default function DrawRoomScreen({ navigation, route }) {
     if (!drawerTurnKey) return;
     setDrawerSheet((prev) => {
       if (prev.key !== drawerTurnKey) return { key: drawerTurnKey, width: drawerFit };
-      if (drawerFit > 0 && (prev.width === 0 || drawerFit < prev.width)) return { key: drawerTurnKey, width: drawerFit };
+      const free = !hasDrawnRef.current; // nothing drawn yet: may still grow
+      if (drawerFit > 0 && (prev.width === 0 || drawerFit < prev.width || (free && drawerFit !== prev.width))) {
+        return { key: drawerTurnKey, width: drawerFit };
+      }
       return prev;
     });
   }, [drawerTurnKey, drawerFit]);
+
+  // New turn: nothing drawn yet, and no finger can still be holding the screen still
+  useEffect(() => {
+    hasDrawnRef.current = false;
+    setCanvasTouched(false);
+  }, [drawerTurnKey, room?.game_status, room?.show_round_summary]);
 
   if (error) {
     return (
@@ -1163,13 +1171,113 @@ export default function DrawRoomScreen({ navigation, route }) {
     room.players && Array.isArray(room.players) &&
     room.players.some(p => p && p.name === currentPlayerName));
 
-  // Drawer's turn: no scrolling. Word, timer and toolbar always stay on screen
-  // and the (3:4 portrait) sheet takes the space that is left. The rows around
-  // it keep a fixed size during the turn, so the sheet never resizes mid-turn.
+  // Drawer's turn: the tools are pinned at the bottom and the (3:4 portrait)
+  // sheet takes the space between them and the word bar. The screen still
+  // scrolls (e.g. on small phones), except while a finger is on the sheet.
   const drawerMode = !!(iAmDrawing && room.game_status === 'playing' && !room.show_round_summary);
   const canvasWidth = drawerMode
     ? (drawerSheet.key === drawerTurnKey ? drawerSheet.width : 0)
     : (canvasArea.width > 0 ? fitSheetWidth(canvasArea.width, MAX_GUESSER_CANVAS_HEIGHT) : 0);
+
+  // Drawer's tools: pinned at the bottom of the screen, above the banner
+  const drawerToolbar = drawerMode ? (
+    <View style={styles.footerTools}>
+    <Card padding="sm" style={styles.toolbar}>
+      <View style={styles.toolsRow}>
+        {/* Tool toggle */}
+        <View style={styles.toolGroup} accessibilityRole="radiogroup">
+          {[
+            { value: 'pencil', icon: 'pencil', label: S.draw.room.pencil },
+            { value: 'eraser', icon: 'eraser', label: S.draw.room.eraser },
+          ].map((tool) => {
+            const active = toolType === tool.value;
+            return (
+              <Pressable
+                key={tool.value}
+                onPress={() => {
+                  feedback.select();
+                  setToolType(tool.value);
+                }}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={tool.label}
+                style={[styles.toolButton, active && { backgroundColor: theme.accent, borderColor: theme.accentDeep }]}
+              >
+                <Icon name={tool.icon} size={24} color={active ? theme.onAccent : theme.accentInk} />
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {/* Brush sizes */}
+        <View style={styles.toolGroup} accessibilityRole="radiogroup">
+          {[3, 6, 9].map((size) => {
+            const active = brushSize === size;
+            return (
+              <Pressable
+                key={size}
+                onPress={() => {
+                  feedback.select();
+                  setBrushSize(size);
+                }}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={S.draw.room.brushSize(size)}
+                style={[styles.toolButton, active && { borderColor: theme.accent, backgroundColor: theme.tint }]}
+              >
+                <View
+                  style={{
+                    width: size * 2,
+                    height: size * 2,
+                    borderRadius: size,
+                    backgroundColor: toolType === 'eraser' ? colors.inkFaint : selectedColor,
+                  }}
+                />
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      {/* Crayon colors (pencil only): selected one gets a check mark, not just a ring.
+          With the eraser the row is hidden but keeps its space, so the sheet doesn't resize. */}
+      <View
+        style={toolType === 'pencil' ? null : styles.hiddenKeepSpace}
+        pointerEvents={toolType === 'pencil' ? 'auto' : 'none'}
+        accessibilityElementsHidden={toolType !== 'pencil'}
+        importantForAccessibility={toolType === 'pencil' ? 'auto' : 'no-hide-descendants'}
+      >
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.crayons}
+          accessibilityRole="radiogroup"
+        >
+          {CRAYONS.map(({ color, name }) => {
+            const active = selectedColor === color;
+            return (
+              <Pressable
+                key={color}
+                onPress={() => {
+                  feedback.select();
+                  setSelectedColor(color);
+                }}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`${S.draw.room.color} ${S.draw.colorNames[name]}`}
+                hitSlop={4}
+                style={[styles.crayon, { backgroundColor: color }, active && styles.crayonActive]}
+              >
+                {active ? <Icon name="check" size={18} color={name === 'yellow' ? colors.ink : colors.white} /> : null}
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
+
+    </Card>
+    </View>
+  ) : null;
 
   return (
     <Screen
@@ -1181,8 +1289,9 @@ export default function DrawRoomScreen({ navigation, route }) {
           onRulesPress={handleRulesPress}
         />
       }
-      footer={<BannerAd />}
-      scroll={!drawerMode}
+      footer={drawerToolbar ? (<>{drawerToolbar}<BannerAd /></>) : <BannerAd />}
+      // Scrolls as usual; only while a finger is on the canvas does the screen hold still
+      scrollEnabled={!canvasTouched}
       contentStyle={drawerMode ? styles.drawerContent : undefined}
     >
       <RulesModal
@@ -1313,108 +1422,14 @@ export default function DrawRoomScreen({ navigation, route }) {
                   brushSize={brushSize}
                   toolType={toolType}
                   width={canvasWidth}
+                  onTouchActiveChange={(active) => {
+                    if (active) hasDrawnRef.current = true; // size is fixed once drawing starts
+                    setCanvasTouched(active);
+                  }}
                 />
               </View>
             ) : null}
           </View>
-
-          {/* Drawing tools - drawer only */}
-          {drawerMode && (
-            <Card padding="sm" style={styles.toolbar}>
-              <View style={styles.toolsRow}>
-                {/* Tool toggle */}
-                <View style={styles.toolGroup} accessibilityRole="radiogroup">
-                  {[
-                    { value: 'pencil', icon: 'pencil', label: S.draw.room.pencil },
-                    { value: 'eraser', icon: 'eraser', label: S.draw.room.eraser },
-                  ].map((tool) => {
-                    const active = toolType === tool.value;
-                    return (
-                      <Pressable
-                        key={tool.value}
-                        onPress={() => {
-                          feedback.select();
-                          setToolType(tool.value);
-                        }}
-                        accessibilityRole="radio"
-                        accessibilityState={{ selected: active }}
-                        accessibilityLabel={tool.label}
-                        style={[styles.toolButton, active && { backgroundColor: theme.accent, borderColor: theme.accentDeep }]}
-                      >
-                        <Icon name={tool.icon} size={24} color={active ? theme.onAccent : theme.accentInk} />
-                      </Pressable>
-                    );
-                  })}
-                </View>
-
-                {/* Brush sizes */}
-                <View style={styles.toolGroup} accessibilityRole="radiogroup">
-                  {[3, 6, 9].map((size) => {
-                    const active = brushSize === size;
-                    return (
-                      <Pressable
-                        key={size}
-                        onPress={() => {
-                          feedback.select();
-                          setBrushSize(size);
-                        }}
-                        accessibilityRole="radio"
-                        accessibilityState={{ selected: active }}
-                        accessibilityLabel={S.draw.room.brushSize(size)}
-                        style={[styles.toolButton, active && { borderColor: theme.accent, backgroundColor: theme.tint }]}
-                      >
-                        <View
-                          style={{
-                            width: size * 2,
-                            height: size * 2,
-                            borderRadius: size,
-                            backgroundColor: toolType === 'eraser' ? colors.inkFaint : selectedColor,
-                          }}
-                        />
-                      </Pressable>
-                    );
-                  })}
-                </View>
-              </View>
-
-              {/* Crayon colors (pencil only): selected one gets a check mark, not just a ring.
-                  With the eraser the row is hidden but keeps its space, so the sheet doesn't resize. */}
-              <View
-                style={toolType === 'pencil' ? null : styles.hiddenKeepSpace}
-                pointerEvents={toolType === 'pencil' ? 'auto' : 'none'}
-                accessibilityElementsHidden={toolType !== 'pencil'}
-                importantForAccessibility={toolType === 'pencil' ? 'auto' : 'no-hide-descendants'}
-              >
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.crayons}
-                  accessibilityRole="radiogroup"
-                >
-                  {CRAYONS.map(({ color, name }) => {
-                    const active = selectedColor === color;
-                    return (
-                      <Pressable
-                        key={color}
-                        onPress={() => {
-                          feedback.select();
-                          setSelectedColor(color);
-                        }}
-                        accessibilityRole="radio"
-                        accessibilityState={{ selected: active }}
-                        accessibilityLabel={`${S.draw.room.color} ${S.draw.colorNames[name]}`}
-                        hitSlop={4}
-                        style={[styles.crayon, { backgroundColor: color }, active && styles.crayonActive]}
-                      >
-                        {active ? <Icon name="check" size={18} color={name === 'yellow' ? colors.ink : colors.white} /> : null}
-                      </Pressable>
-                    );
-                  })}
-                </ScrollView>
-              </View>
-
-            </Card>
-          )}
 
           {/* Guess input - guessers only */}
           {!iAmDrawing && (
@@ -1698,6 +1713,15 @@ export default function DrawRoomScreen({ navigation, route }) {
   );
 }
 
+// The "game over" dialog is a native Modal. On iOS, presenting the full-screen
+// ad while that Modal is still closing can leave an invisible Modal on top of
+// the screen, which swallows every touch (no drawing, scrolling or guesses in
+// the next game). So the ad waits until the dialog has closed.
+const DIALOG_CLOSE_MS = 900;
+const showAdAfterDialogClosed = () => {
+  setTimeout(() => showInterstitialIfAvailable(() => {}), DIALOG_CLOSE_MS);
+};
+
 // Crayon box - same colors as before, with names for screen readers
 const CRAYONS = [
   { color: '#000000', name: 'black' },
@@ -1780,6 +1804,13 @@ const styles = StyleSheet.create({
   },
   drawerContent: {
     gap: spacing.sm,
+  },
+  footerTools: {
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
   },
   wordBar: {
     flexDirection: 'row',

@@ -33,12 +33,22 @@ const angleToPoint = (angle) => {
 // this broke dragging: react-native-web tracks gestures from touch events that
 // bubble up to `document`, so stopping them left only a tap (via the emulated
 // mouse click). On web, `touchAction: 'none'` already keeps the page from scrolling.
-const nativeTouchGuards = (canMove) => {
-  if (Platform.OS === 'web') return null;
-  const stop = (e) => {
-    if (canMove) e.stopPropagation();
+// onTouchActive(bool) tells the screen a finger is on the dial, so only then
+// does the screen stop scrolling (the rest of the screen keeps scrolling).
+const touchHandlers = (canMove, onTouchActive) => {
+  const native = Platform.OS !== 'web';
+  return {
+    onTouchStart: (e) => {
+      if (!canMove) return;
+      onTouchActive?.(true);
+      if (native) e.stopPropagation();
+    },
+    onTouchMove: (e) => {
+      if (canMove && native) e.stopPropagation();
+    },
+    onTouchEnd: () => onTouchActive?.(false),
+    onTouchCancel: () => onTouchActive?.(false),
   };
-  return { onTouchStart: stop, onTouchMove: stop };
 };
 
 export default function FrequencyGauge({
@@ -53,19 +63,22 @@ export default function FrequencyGauge({
   allNeedles,
   sectors,
   players,
-  currentPlayerName
+  currentPlayerName,
+  onTouchActive
 }) {
   const theme = useGameTheme();
   const [localNeedle, setLocalNeedle] = useState(needlePosition || 90);
   const isDraggingRef = React.useRef(false);
   const canMoveRef = React.useRef(canMove);
   const onNeedleMoveRef = React.useRef(onNeedleMove);
+  const onTouchActiveRef = React.useRef(onTouchActive);
 
   // Update refs when props change
   useEffect(() => {
     canMoveRef.current = canMove;
     onNeedleMoveRef.current = onNeedleMove;
-  }, [canMove, onNeedleMove]);
+    onTouchActiveRef.current = onTouchActive;
+  }, [canMove, onNeedleMove, onTouchActive]);
 
   // Initialize local needle from prop, but only if not dragging and prop is valid
   // IMPORTANT: Don't reset if canMove is false (player has submitted) - preserve submitted position
@@ -147,6 +160,7 @@ export default function FrequencyGauge({
       },
       onPanResponderRelease: (evt) => {
         isDraggingRef.current = false;
+        onTouchActiveRef.current?.(false);
         // Get final angle from release position or use current localNeedle
         let finalAngle = localNeedle;
         if (evt && evt.nativeEvent) {
@@ -164,6 +178,7 @@ export default function FrequencyGauge({
       },
       onPanResponderTerminate: () => {
         isDraggingRef.current = false;
+        onTouchActiveRef.current?.(false);
       },
       // Prevent scrolling when interacting with gauge
       onShouldBlockNativeResponder: () => true,
@@ -320,7 +335,7 @@ export default function FrequencyGauge({
         onStartShouldSetResponder={() => canMove}
         onMoveShouldSetResponder={() => canMove}
         onResponderTerminationRequest={() => false}
-        {...nativeTouchGuards(canMove)}
+        {...touchHandlers(canMove, onTouchActive)}
       >
         <View style={styles.svgWrapper}>
           <Svg width={GAUGE_WIDTH} height={GAUGE_HEIGHT + 4} viewBox={`0 0 ${GAUGE_WIDTH} ${GAUGE_HEIGHT + 4}`}>

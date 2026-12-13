@@ -192,6 +192,8 @@ export default function FrequencyRoomScreen({ navigation, route }) {
   const [error, setError] = useState(null);
   const [forceCloseModal, setForceCloseModal] = useState(false);
   const [showRulesModal, setShowRulesModal] = useState(false);
+  // A finger is on the dial: the screen stops scrolling only then
+  const [dialTouched, setDialTouched] = useState(false);
   const [pendingGuessAngle, setPendingGuessAngle] = useState(null); // Needle locked while a guess is being sent
 
   const needleUpdateTimeout = useRef(null);
@@ -206,6 +208,12 @@ export default function FrequencyRoomScreen({ navigation, route }) {
   useEffect(() => {
     currentPlayerNameRef.current = currentPlayerName;
   }, [currentPlayerName]);
+
+  // The dial is remounted each round: never leave the screen locked by a touch
+  // that ended while it was being replaced
+  useEffect(() => {
+    setDialTouched(false);
+  }, [room?.current_round_id, room?.turn_phase, room?.game_status]);
 
   const loadRoom = async () => {
     try {
@@ -1009,7 +1017,8 @@ export default function FrequencyRoomScreen({ navigation, route }) {
         />
       }
       footer={<BannerAd />}
-      scrollEnabled={!canGuess}
+      // The screen scrolls as usual; only while a finger is on the dial does it hold still
+      scrollEnabled={!dialTouched}
     >
       <RulesModal
         visible={showRulesModal}
@@ -1214,6 +1223,7 @@ export default function FrequencyRoomScreen({ navigation, route }) {
                   return 90;
                 })()}
                 canMove={canGuess}
+                onTouchActive={setDialTouched}
                 showAllNeedles={isMyTurn() || allPlayersGuessed()}
                 allNeedles={room.needle_positions}
                 sectors={room.current_round_sectors}

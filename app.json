@@ -2,7 +2,7 @@
   "expo": {
     "name": "Party Games",
     "slug": "party-games-native",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "locales": {
       "he": "./locales/he.json",
       "en": "./locales/en.json",

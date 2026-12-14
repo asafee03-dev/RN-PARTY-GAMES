@@ -1731,7 +1731,6 @@ const SUMMARY_CANVAS = Math.min(WINDOW.width - 96, 240);
 const MAX_GUESSER_CANVAS_HEIGHT = Math.min(800, WINDOW.height * 0.62);
 // canvasFrame padding + borders around the sheet
 const FRAME_X = 2 * (4 + 3);
-const FRAME_Y = 4 + 4 + 3 + 7;
 // Drawer's sheet: just a thin border, so the sheet gets every pixel it can
 const DRAWER_BORDER = 2;
 const DRAWER_FRAME = 2 * DRAWER_BORDER;

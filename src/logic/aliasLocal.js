@@ -9,6 +9,7 @@
  */
 
 import { randomInt, shuffle } from '../utils/random';
+import { wordsShownInTurn } from './alias';
 
 export const MAX_POSITION = 59;
 export const ROUND_SECONDS = 60;
@@ -46,6 +47,7 @@ export function createLocalGame(teams, { goldenRounds = false } = {}) {
     round_start_time: null,
     round_start_position: null,
     used_cards: [],
+    used_words: [], // words shown this game (none repeats)
     show_round_summary: false,
     last_word_on_time_up: null,
     current_word_is_golden: false,
@@ -201,6 +203,8 @@ export function finishRound(state) {
   const nextTurn = (turn + 1) % teams.length;
   const next = {
     ...state,
+    // This turn's words won't come up again this game
+    used_words: [...(state.used_words || []), ...wordsShownInTurn(state.used_cards, state.last_word_on_time_up)],
     current_turn: nextTurn,
     round_active: false,
     show_round_summary: false,

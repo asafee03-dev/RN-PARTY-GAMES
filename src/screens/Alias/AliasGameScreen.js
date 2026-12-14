@@ -11,7 +11,7 @@ import UnifiedTopBar from '../../components/shared/UnifiedTopBar';
 import RulesModal from '../../components/shared/RulesModal';
 import { db } from '../../firebase';
 import { arrayUnion, doc, getDoc, updateDoc, onSnapshot, runTransaction } from 'firebase/firestore';
-import { dealTurnDeck, deckWordAt, TURN_DECK_SIZE } from '../../logic/alias';
+import { dealGameTurnDeck, deckWordAt, TURN_DECK_SIZE, wordsShownInTurn } from '../../logic/alias';
 import storage from '../../utils/storage';
 import { saveCurrentRoom, loadCurrentRoom, clearCurrentRoom } from '../../utils/navigationState';
 import { setupGameEndDeletion, setupAllAutoDeletions } from '../../utils/roomManagement';
@@ -442,8 +442,11 @@ export default function AliasGameScreen({ navigation, route }) {
 
         const startPosition = teams[turn].position || 0;
         // Dealt inside the transaction, only for the attempt that is written
-        selectedWords = dealTurnDeck(wordCardsDB);
+        // No word twice in the same game: words already shown are left out
+        const dealt = dealGameTurnDeck(wordCardsDB, fresh.used_words || []);
+        selectedWords = dealt.deck;
         transaction.update(roomRef, {
+          ...(dealt.restarted ? { used_words: [] } : {}),
           round_active: true,
           game_status: 'playing',
           current_round_score: 0,
@@ -656,7 +659,10 @@ export default function AliasGameScreen({ navigation, route }) {
 
         const teams = fresh.teams || [];
         const nextTurn = (fresh.current_turn + 1) % teams.length;
+        const shown = wordsShownInTurn(fresh.used_cards, fresh.last_word_on_time_up);
         const update = {
+          // Remember this turn's words: they won't come up again this game
+          ...(shown.length > 0 ? { used_words: arrayUnion(...shown) } : {}),
           current_turn: nextTurn,
           round_active: false,
           show_round_summary: false,
@@ -715,6 +721,7 @@ export default function AliasGameScreen({ navigation, route }) {
         round_start_position: null,
         used_cards: [],
         round_cards: null,
+        used_words: [],
         show_round_summary: false,
         last_word_on_time_up: null,
         current_word_is_golden: false,

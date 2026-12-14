@@ -20,6 +20,39 @@ export function dealTurnDeck(words, size = TURN_DECK_SIZE) {
 }
 
 /**
+ * When fewer unseen words than this are left, the game starts the word pool
+ * over (only happens in very long games; more words can be added any time).
+ */
+export const MIN_FRESH_WORDS = 40;
+
+const wordKey = (w) => deckWordAt([w], 0);
+
+/**
+ * The turn's deck for the "no word twice in the same game" rule: words already
+ * shown in this game (`usedWords`) are left out. If too few are left, the pool
+ * starts over (`restarted: true`, the caller then clears the game's list).
+ */
+export function dealGameTurnDeck(words, usedWords = [], size = TURN_DECK_SIZE) {
+  const all = uniqueBy((words || []).map(wordKey));
+  const used = new Set((usedWords || []).map(wordKey));
+  const fresh = all.filter((w) => !used.has(w));
+  if (fresh.length >= MIN_FRESH_WORDS || fresh.length === all.length) {
+    return { deck: shuffle(fresh).slice(0, size), restarted: false };
+  }
+  return { deck: shuffle(all).slice(0, size), restarted: true };
+}
+
+/**
+ * Words the players saw during a turn: every answered card plus the word that
+ * was on screen when time ran out. Added to the game's list at the end of the turn.
+ */
+export function wordsShownInTurn(usedCards = [], lastWordOnTimeUp = null) {
+  const shown = (usedCards || []).map((c) => wordKey(c?.words ?? c?.word));
+  if (lastWordOnTimeUp) shown.push(wordKey(lastWordOnTimeUp));
+  return uniqueBy(shown);
+}
+
+/**
  * Word for card number `index` of the turn. If a team ever gets through the
  * whole deck, it starts over from the top, so the next word is never the one
  * just shown (the deck holds different words) and every phone still computes

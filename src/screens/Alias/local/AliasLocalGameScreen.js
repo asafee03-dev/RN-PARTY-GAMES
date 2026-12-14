@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { S, getLanguage } from '../../../strings';
 import { colors, radii, spacing, useGameTheme } from '../../../theme';
 import { AppText, Badge, Button, Card, Icon, IconButton, PassPhone, Screen } from '../../../ui';
-import { dealTurnDeck, deckWordAt, TURN_DECK_SIZE } from '../../../logic/alias';
+import { dealGameTurnDeck, deckWordAt, TURN_DECK_SIZE } from '../../../logic/alias';
 import { uniqueBy } from '../../../utils/random';
 import { loadContentFor } from '../../../utils/contentCache';
 import * as L from '../../../logic/aliasLocal';
@@ -59,13 +59,13 @@ export default function AliasLocalGameScreen({ navigation, route }) {
   const currentWord = (state = game) => deckWordAt(cards, state.used_cards.length);
 
   const startRound = () => {
-    // A new deck of different words for each team's turn
-    const selected = dealTurnDeck(wordPool, wordsPerRound);
+    // A new deck for each team's turn, without the words already shown this game
+    const { deck: selected, restarted } = dealGameTurnDeck(wordPool, game.used_words, wordsPerRound);
     if (selected.length === 0) return;
     setCards(selected);
     setTimeIsUp(false);
     setTimerKey((k) => k + 1);
-    setGame((g) => L.startRound(g));
+    setGame((g) => L.startRound(restarted ? { ...g, used_words: [] } : g));
     console.log('✅ [ALIAS-LOCAL] Round started');
   };
 

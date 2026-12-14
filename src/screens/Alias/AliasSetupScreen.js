@@ -398,7 +398,8 @@ export default function AliasSetupScreen({ navigation, route }) {
             golden_squares: fresh.golden_rounds_enabled ? randomGoldenSquares : [],
             current_turn: startingTurn,
             starting_turn: startingTurn,
-            round_active: false
+            round_active: false,
+            used_words: [] // New game: every word can come up again
           }
         };
       });

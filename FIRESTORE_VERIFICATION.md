@@ -54,6 +54,7 @@
   - `current_drawer` (string, nullable)
   - `round_start_time` (timestamp, nullable)
   - `drawing_data` (string, nullable - JSON)
+  - `sheet_shape` (map, optional - `{ turn, aspect }`: the drawer's sheet shape (height / width, 1-1.6) for the turn with that `turn_start_time`; written with the first stroke; missing = 3:4)
   - `guesses` (array)
   - `scores` (object)
   - `winner` (string, nullable)

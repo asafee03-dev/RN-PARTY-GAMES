@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import Svg, { G, Path } from 'react-native-svg';
-import { GRID, GRID_HEIGHT, SHEET_ASPECT, sheetHeight, toGridPoint } from './sheet';
+import { GRID, GRID_HEIGHT, SHEET_ASPECT, gridHeight, sheetHeight, toGridPoint } from './sheet';
 
 /**
  * Drawing canvas with device-independent coordinates.
  *
- * The sheet is a 3:4 portrait rectangle on every device. Every stroke is
- * stored on a fixed GRID x GRID_HEIGHT grid (0..1000 wide, 0..1333 tall) and
+ * The sheet is a portrait rectangle, the same shape on every device for a turn
+ * (3:4 unless the drawer's screen gave it another shape, see sheet.js). Every
+ * stroke is stored on a GRID-wide grid (0..1000 wide, 0..1000*aspect tall) and
  * drawn through an SVG viewBox, so each device scales the whole drawing -
  * stroke thickness included - to its own canvas size. An iPad drawing is
  * shown complete on a phone and the other way round. (The sheet used to be a
@@ -55,14 +56,15 @@ export default function DrawCanvas({
   toolType = 'pencil',
   width = 300,
   onTouchActiveChange,
+  aspect = SHEET_ASPECT, // sheet shape (height / width) of this turn
 }) {
-  const height = sheetHeight(width);
+  const height = sheetHeight(width, aspect);
   const [currentPath, setCurrentPath] = useState(null);
   const pointsRef = useRef([]);
   const drawingRef = useRef(false);
   // The PanResponder is created once, so it reads the latest props from a ref
   const latest = useRef({});
-  latest.current = { canDraw, color, brushSize, toolType, width, onStrokeComplete, onTouchActiveChange };
+  latest.current = { canDraw, color, brushSize, toolType, width, aspect, onStrokeComplete, onTouchActiveChange };
   const setTouchActive = (active) => latest.current.onTouchActiveChange?.(active);
 
   // Turn ended / tool disabled mid-stroke: drop the unfinished stroke
@@ -82,7 +84,7 @@ export default function DrawCanvas({
 
   const toGrid = (evt) => {
     const { locationX, locationY } = evt.nativeEvent;
-    return toGridPoint(locationX, locationY, latest.current.width);
+    return toGridPoint(locationX, locationY, latest.current.width, latest.current.aspect);
   };
 
   const panResponder = useMemo(
@@ -136,7 +138,7 @@ export default function DrawCanvas({
       onTouchEnd={canDraw ? () => setTouchActive(false) : undefined}
       onTouchCancel={canDraw ? () => setTouchActive(false) : undefined}
     >
-      <Svg width={width} height={height} viewBox={`0 0 ${GRID} ${GRID_HEIGHT}`} pointerEvents="none">
+      <Svg width={width} height={height} viewBox={`0 0 ${GRID} ${gridHeight(aspect)}`} pointerEvents="none">
         <G>
           {visible.map((s, i) => (
             <Path key={i} d={s.path} stroke={s.color} strokeWidth={s.width} fill="none" strokeLinecap="round" strokeLinejoin="round" />

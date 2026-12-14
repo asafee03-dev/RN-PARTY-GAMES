@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, Dimensions, Pressable, ScrollView, StyleSheet
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BannerAd from '../../components/shared/BannerAd';
 import DrawCanvas, { SHEET_ASPECT } from '../../components/draw/DrawCanvas';
+import { clampAspect, fitSheet, turnAspect } from '../../components/draw/sheet';
 import Timer from '../../components/game/Timer';
 import RulesModal from '../../components/shared/RulesModal';
 import UnifiedTopBar from '../../components/shared/UnifiedTopBar';
@@ -156,7 +157,8 @@ export default function DrawRoomScreen({ navigation, route }) {
   const [localStrokes, setLocalStrokes] = useState([]);
   // Space available for the canvas (measured), so it fits every screen size
   const [canvasArea, setCanvasArea] = useState({ width: 0, height: 0, drawer: false });
-  const [drawerSheet, setDrawerSheet] = useState({ key: null, width: 0 });
+  const [drawerSheet, setDrawerSheet] = useState({ key: null, width: 0, aspect: SHEET_ASPECT });
+  const drawerAspectRef = useRef(null);
   const [canvasTouched, setCanvasTouched] = useState(false); // finger on the canvas: screen doesn't scroll
   const [guessInput, setGuessInput] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -191,7 +193,14 @@ export default function DrawRoomScreen({ navigation, route }) {
       if (fresh.game_status !== 'playing' || fresh.show_round_summary || !isSameTurn(fresh, ctx.turn)) return;
       if (getDrawerName(fresh) !== ctx.me) return;
       const next = ops.reduce((strokes, op) => op(strokes), parseStrokes(fresh.drawing_data));
-      transaction.update(roomDocRef, { drawing_data: next.length > 0 ? JSON.stringify(next) : null });
+      const shapeSet = fresh.sheet_shape && fresh.sheet_shape.turn === fresh.turn_start_time;
+      transaction.update(roomDocRef, {
+        drawing_data: next.length > 0 ? JSON.stringify(next) : null,
+        // The first stroke of the turn fixes the sheet shape for everyone
+        ...(!shapeSet && ctx.aspect && fresh.turn_start_time
+          ? { sheet_shape: { turn: fresh.turn_start_time, aspect: ctx.aspect } }
+          : {}),
+      });
     });
   }, (error) => console.error('❌ Error saving drawing:', error)));
   const pendingStrokesRef = useRef([]);
@@ -758,7 +767,8 @@ export default function DrawRoomScreen({ navigation, route }) {
       key: `${currentRoom.id}|${turn.current_turn_index}|${turn.turn_start_time}|${me}`,
       roomId: currentRoom.id,
       turn,
-      me
+      me,
+      aspect: drawerAspectRef.current
     });
   };
 
@@ -1052,25 +1062,36 @@ export default function DrawRoomScreen({ navigation, route }) {
     return room.players[room.current_turn_index]?.name || '';
   };
 
-  // Drawer's sheet: as big as the space between the word bar and the tools.
-  // It follows the measured space whenever no finger is on it. Strokes are
-  // stored in sheet units, so a drawing simply scales with the sheet.
+  // Drawer's sheet fills the space between the word bar and the tools: until
+  // the first stroke it takes the shape of that space (within MIN/MAX_ASPECT);
+  // the first stroke stores the shape in the room, so every device shows the
+  // same sheet. It follows the measured space whenever no finger is on it.
+  // Strokes are stored in sheet units, so a drawing simply scales with the sheet.
   const drawerTurnKey = room && room.game_status === 'playing' && !room.show_round_summary && isMyTurn()
     ? String(room.turn_start_time || 'turn')
     : null;
-  const drawerFit = drawerTurnKey && canvasArea.drawer && canvasArea.width > 0
-    ? Math.max(120, Math.floor(Math.min(canvasArea.width - DRAWER_FRAME, (canvasArea.height - DRAWER_FRAME) / SHEET_ASPECT)))
+  const roomShapeSet = !!(room?.sheet_shape && room.turn_start_time && room.sheet_shape.turn === room.turn_start_time);
+  const areaW = canvasArea.width - DRAWER_FRAME;
+  const areaH = canvasArea.height - DRAWER_FRAME;
+  const drawerAspect = roomShapeSet
+    ? turnAspect(room)
+    : (areaW > 0 && areaH > 0 ? clampAspect(areaH / areaW) : SHEET_ASPECT);
+  const drawerFit = drawerTurnKey && canvasArea.drawer && areaW > 0
+    ? Math.max(120, fitSheet(areaW, areaH, drawerAspect))
     : 0;
   useEffect(() => {
     if (!drawerTurnKey) return;
     setDrawerSheet((prev) => {
-      if (prev.key !== drawerTurnKey) return { key: drawerTurnKey, width: drawerFit };
-      if (drawerFit > 0 && drawerFit !== prev.width && !canvasTouched) {
-        return { key: drawerTurnKey, width: drawerFit };
-      }
+      const next = { key: drawerTurnKey, width: drawerFit, aspect: drawerAspect };
+      if (prev.key !== drawerTurnKey) return next;
+      if (drawerFit > 0 && (drawerFit !== prev.width || drawerAspect !== prev.aspect) && !canvasTouched) return next;
       return prev;
     });
-  }, [drawerTurnKey, drawerFit, canvasTouched]);
+  }, [drawerTurnKey, drawerFit, drawerAspect, canvasTouched]);
+  // The shape the drawer's strokes are drawn on (sent with the first stroke)
+  useEffect(() => {
+    drawerAspectRef.current = drawerSheet.key === drawerTurnKey ? drawerSheet.aspect : null;
+  }, [drawerSheet, drawerTurnKey]);
 
   // New turn: no finger can still be holding the screen still
   useEffect(() => {
@@ -1165,13 +1186,15 @@ export default function DrawRoomScreen({ navigation, route }) {
     room.players && Array.isArray(room.players) &&
     room.players.some(p => p && p.name === currentPlayerName));
 
-  // Drawer's turn: the tools are pinned at the bottom and the (3:4 portrait)
+  // Drawer's turn: the tools are pinned at the bottom and the (portrait)
   // sheet fills all the space between them and the word bar, so nothing is
   // left to scroll. Other states scroll as usual (not while touching the sheet).
   const drawerMode = !!(iAmDrawing && room.game_status === 'playing' && !room.show_round_summary);
+  // Sheet shape: the drawer's own; everyone else uses the shape stored for this turn
+  const sheetAspect = drawerMode ? drawerSheet.aspect : turnAspect(room);
   const canvasWidth = drawerMode
     ? (drawerSheet.key === drawerTurnKey ? drawerSheet.width : 0)
-    : (canvasArea.width > 0 ? fitSheetWidth(canvasArea.width, MAX_GUESSER_CANVAS_HEIGHT) : 0);
+    : (canvasArea.width > 0 ? fitSheetWidth(canvasArea.width, MAX_GUESSER_CANVAS_HEIGHT, sheetAspect) : 0);
 
   // Drawer's tools: pinned at the bottom of the screen, above the banner
   const drawerToolbar = drawerMode ? (
@@ -1417,6 +1440,7 @@ export default function DrawRoomScreen({ navigation, route }) {
                   brushSize={brushSize}
                   toolType={toolType}
                   width={canvasWidth}
+                  aspect={sheetAspect}
                   onTouchActiveChange={setCanvasTouched}
                 />
               </View>
@@ -1596,7 +1620,7 @@ export default function DrawRoomScreen({ navigation, route }) {
             {/* The drawing, scaled to fit the dialog */}
             <AppText variant="label" color={colors.inkSoft}>{S.draw.room.drawingTitle}</AppText>
             <View style={styles.summaryCanvasBox}>
-              <DrawCanvas strokes={summaryStrokes} canDraw={false} width={SUMMARY_CANVAS} />
+              <DrawCanvas strokes={summaryStrokes} canDraw={false} width={SUMMARY_CANVAS} aspect={turnAspect(room)} />
             </View>
 
             <AppText variant="label" color={colors.inkSoft}>{S.draw.room.guessesSectionTitle}</AppText>
@@ -1734,9 +1758,9 @@ const FRAME_X = 2 * (4 + 3);
 // Drawer's sheet: just a thin border, so the sheet gets every pixel it can
 const DRAWER_BORDER = 2;
 const DRAWER_FRAME = 2 * DRAWER_BORDER;
-// Widest 3:4 sheet that fits in this space (frame included)
-const fitSheetWidth = (areaWidth, maxSheetHeight) =>
-  Math.max(120, Math.floor(Math.min(areaWidth - FRAME_X, maxSheetHeight / SHEET_ASPECT)));
+// Widest sheet of this shape (3:4 by default) that fits in this space (frame included)
+const fitSheetWidth = (areaWidth, maxSheetHeight, aspect = SHEET_ASPECT) =>
+  Math.max(120, Math.floor(Math.min(areaWidth - FRAME_X, maxSheetHeight / aspect)));
 
 const styles = StyleSheet.create({
   flex: {

@@ -158,7 +158,6 @@ export default function DrawRoomScreen({ navigation, route }) {
   const [canvasArea, setCanvasArea] = useState({ width: 0, height: 0, drawer: false });
   const [drawerSheet, setDrawerSheet] = useState({ key: null, width: 0 });
   const [canvasTouched, setCanvasTouched] = useState(false); // finger on the canvas: screen doesn't scroll
-  const hasDrawnRef = useRef(false); // the drawer drew this turn: the sheet keeps its size
   const [guessInput, setGuessInput] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -1054,9 +1053,8 @@ export default function DrawRoomScreen({ navigation, route }) {
   };
 
   // Drawer's sheet: as big as the space between the word bar and the tools.
-  // Until the first stroke it follows the measured space (so a first, too-small
-  // measurement can't stick); after that it keeps its size for the turn and
-  // only shrinks if the space really got smaller.
+  // It follows the measured space whenever no finger is on it. Strokes are
+  // stored in sheet units, so a drawing simply scales with the sheet.
   const drawerTurnKey = room && room.game_status === 'playing' && !room.show_round_summary && isMyTurn()
     ? String(room.turn_start_time || 'turn')
     : null;
@@ -1067,17 +1065,15 @@ export default function DrawRoomScreen({ navigation, route }) {
     if (!drawerTurnKey) return;
     setDrawerSheet((prev) => {
       if (prev.key !== drawerTurnKey) return { key: drawerTurnKey, width: drawerFit };
-      const free = !hasDrawnRef.current; // nothing drawn yet: may still grow
-      if (drawerFit > 0 && (prev.width === 0 || drawerFit < prev.width || (free && drawerFit !== prev.width))) {
+      if (drawerFit > 0 && drawerFit !== prev.width && !canvasTouched) {
         return { key: drawerTurnKey, width: drawerFit };
       }
       return prev;
     });
-  }, [drawerTurnKey, drawerFit]);
+  }, [drawerTurnKey, drawerFit, canvasTouched]);
 
-  // New turn: nothing drawn yet, and no finger can still be holding the screen still
+  // New turn: no finger can still be holding the screen still
   useEffect(() => {
-    hasDrawnRef.current = false;
     setCanvasTouched(false);
   }, [drawerTurnKey, room?.game_status, room?.show_round_summary]);
 
@@ -1170,8 +1166,8 @@ export default function DrawRoomScreen({ navigation, route }) {
     room.players.some(p => p && p.name === currentPlayerName));
 
   // Drawer's turn: the tools are pinned at the bottom and the (3:4 portrait)
-  // sheet takes the space between them and the word bar. The screen still
-  // scrolls (e.g. on small phones), except while a finger is on the sheet.
+  // sheet fills all the space between them and the word bar, so nothing is
+  // left to scroll. Other states scroll as usual (not while touching the sheet).
   const drawerMode = !!(iAmDrawing && room.game_status === 'playing' && !room.show_round_summary);
   const canvasWidth = drawerMode
     ? (drawerSheet.key === drawerTurnKey ? drawerSheet.width : 0)
@@ -1289,6 +1285,7 @@ export default function DrawRoomScreen({ navigation, route }) {
       }
       footer={drawerToolbar ? (<>{drawerToolbar}<BannerAd /></>) : <BannerAd />}
       // Scrolls as usual; only while a finger is on the canvas does the screen hold still
+      scroll={!drawerMode}
       scrollEnabled={!canvasTouched}
       contentStyle={drawerMode ? styles.drawerContent : undefined}
     >
@@ -1420,10 +1417,7 @@ export default function DrawRoomScreen({ navigation, route }) {
                   brushSize={brushSize}
                   toolType={toolType}
                   width={canvasWidth}
-                  onTouchActiveChange={(active) => {
-                    if (active) hasDrawnRef.current = true; // size is fixed once drawing starts
-                    setCanvasTouched(active);
-                  }}
+                  onTouchActiveChange={setCanvasTouched}
                 />
               </View>
             ) : null}
@@ -1460,7 +1454,7 @@ export default function DrawRoomScreen({ navigation, route }) {
               always there (an invisible placeholder before the first guess), so the
               sheet doesn't shrink when guesses arrive. */}
           {drawerMode && (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.guessStrip}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.noGrow} contentContainerStyle={styles.guessStrip}>
               {allGuesses.length === 0 ? (
                 <View style={styles.hiddenKeepSpace} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                   <Badge label=" " tone="neutral" />
@@ -1799,7 +1793,6 @@ const styles = StyleSheet.create({
     maxWidth: 560,
     alignSelf: 'center',
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
   },
   wordBar: {
     flexDirection: 'row',
@@ -1826,6 +1819,12 @@ const styles = StyleSheet.create({
   },
   toolbar: {
     gap: spacing.sm,
+  },
+  // A horizontal ScrollView grows by default and would take half of the
+  // sheet's space; it keeps just its one-line height
+  noGrow: {
+    flexGrow: 0,
+    flexShrink: 0,
   },
   guessStrip: {
     flexDirection: 'row',

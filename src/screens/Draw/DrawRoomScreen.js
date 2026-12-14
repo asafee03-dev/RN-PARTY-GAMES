@@ -1059,7 +1059,7 @@ export default function DrawRoomScreen({ navigation, route }) {
     ? String(room.turn_start_time || 'turn')
     : null;
   const drawerFit = drawerTurnKey && canvasArea.drawer && canvasArea.width > 0
-    ? fitSheetWidth(canvasArea.width, canvasArea.height - FRAME_Y)
+    ? Math.max(120, Math.floor(Math.min(canvasArea.width - DRAWER_FRAME, (canvasArea.height - DRAWER_FRAME) / SHEET_ASPECT)))
     : 0;
   useEffect(() => {
     if (!drawerTurnKey) return;
@@ -1408,7 +1408,7 @@ export default function DrawRoomScreen({ navigation, route }) {
             }}
           >
             {canvasWidth > 0 ? (
-              <View style={[styles.canvasFrame, { borderColor: iAmDrawing ? theme.accent : colors.cardboardDeep }]}>
+              <View style={[drawerMode ? styles.canvasFrameDrawer : styles.canvasFrame, { borderColor: iAmDrawing ? theme.accent : colors.cardboardDeep }]}>
                 <DrawCanvas
                   strokes={localStrokes}
                   onStrokeComplete={handleStrokeComplete}
@@ -1732,6 +1732,9 @@ const MAX_GUESSER_CANVAS_HEIGHT = Math.min(800, WINDOW.height * 0.62);
 // canvasFrame padding + borders around the sheet
 const FRAME_X = 2 * (4 + 3);
 const FRAME_Y = 4 + 4 + 3 + 7;
+// Drawer's sheet: just a thin border, so the sheet gets every pixel it can
+const DRAWER_BORDER = 2;
+const DRAWER_FRAME = 2 * DRAWER_BORDER;
 // Widest 3:4 sheet that fits in this space (frame included)
 const fitSheetWidth = (areaWidth, maxSheetHeight) =>
   Math.max(120, Math.floor(Math.min(areaWidth - FRAME_X, maxSheetHeight / SHEET_ASPECT)));
@@ -1785,14 +1788,18 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderBottomWidth: 6,
   },
+  // Drawer: tight margins, so the sheet can be as big as possible
   drawerContent: {
-    gap: spacing.sm,
+    gap: spacing.xs,
+    paddingHorizontal: spacing.xs,
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.xs,
   },
   footerTools: {
     width: '100%',
     maxWidth: 560,
     alignSelf: 'center',
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.xs,
   },
   wordBar: {
     flexDirection: 'row',
@@ -1835,6 +1842,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
+  },
+  canvasFrameDrawer: {
+    alignSelf: 'center',
+    borderRadius: 12 + DRAWER_BORDER,
+    borderWidth: DRAWER_BORDER,
   },
   canvasFrame: {
     alignSelf: 'center',

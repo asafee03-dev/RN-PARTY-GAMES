@@ -1,9 +1,5 @@
 [
  {
-  "id": "003HLnNhaWUjL2LJgMnT",
-  "word": "כוס עם קרח"
- },
- {
   "id": "023cSRtHFtOg6bp1pxIi",
   "word": "בורג"
  },
@@ -13,7 +9,11 @@
  },
  {
   "id": "04g0m6dCSPTnjtm5VOJQ",
-  "word": "מונוקל"
+  "word": "מונופול"
+ },
+ {
+  "id": "0AsnWNeeFm0f3Pe57upJ",
+  "word": "פיל"
  },
  {
   "id": "0F4R7vT63sjbeDWSKSkw",
@@ -25,7 +25,7 @@
  },
  {
   "id": "0YebJuE0RRIW2DbsheSa",
-  "word": "קערת סלט"
+  "word": "סלט"
  },
  {
   "id": "0ZxJBO13BouoAMvC6e3j",
@@ -37,15 +37,15 @@
  },
  {
   "id": "0n23dvDOCRXKy4lR2YHu",
-  "word": "מלצר עם מגש"
+  "word": "מלצר"
  },
  {
   "id": "0oXe3OtHQBcPQ8fL26mr",
-  "word": "ג׳ויסטיק"
+  "word": "מחשבון"
  },
  {
   "id": "0u6zfmjGvsqalo5F8eTe",
-  "word": "פיראט עם רטייה"
+  "word": "פיראט"
  },
  {
   "id": "12P1vkDJmGxdSfEA6NN8",
@@ -53,11 +53,7 @@
  },
  {
   "id": "1CTJvULW09OkNyT3Go6X",
-  "word": "מדי ספורט"
- },
- {
-  "id": "1GOKsdo6dwZqa43Q8koK",
-  "word": "חליפת חלל"
+  "word": "מכנס ספורט"
  },
  {
   "id": "1O1yZ6by0lW7xNlvlmsw",
@@ -69,31 +65,19 @@
  },
  {
   "id": "1aCtKpu64oCORFOaH7Vv",
-  "word": "מגדל פיזה"
+  "word": "פיזה"
  },
  {
   "id": "1c5CpqzRRJ4otAkx04t5",
   "word": "מפוח"
  },
  {
-  "id": "1iSXLERxC8CWK3mKL0xN",
-  "word": "אביר על סוס"
- },
- {
   "id": "1kRmD4XnUnymX67xtT3w",
   "word": "בננה\n"
  },
  {
-  "id": "1op9yrG7YXhfPqA9iMlZ",
-  "word": "כובע מצחייה"
- },
- {
   "id": "1ukktERDlNGNcXY54kux",
   "word": "רכבת"
- },
- {
-  "id": "1wMjX70J5eE0Jz26LmKW",
-  "word": "קומקום חשמלי"
  },
  {
   "id": "1yr5jWp4KDpmudOsKaoc",
@@ -101,7 +85,7 @@
  },
  {
   "id": "21UjBwEM4Vi8KmnGzGuE",
-  "word": "אדם מחכה בתור"
+  "word": "כיכר"
  },
  {
   "id": "25h1k9KjKICymRCWX0gt",
@@ -113,7 +97,7 @@
  },
  {
   "id": "295pOvaVGnkbelc4Q92w",
-  "word": "כדור טניס"
+  "word": "טניס"
  },
  {
   "id": "2H4MalWMcnqsjqt7qJhf",
@@ -132,10 +116,6 @@
   "word": "משקולת"
  },
  {
-  "id": "2MwjGwz6UuW9iG4bQVLk",
-  "word": "מטבע זהב"
- },
- {
   "id": "2cErYXmUifWhl77zRv66",
   "word": "חוף"
  },
@@ -148,16 +128,20 @@
   "word": "שועל"
  },
  {
-  "id": "2xeKr2HJxU16vOemryf1",
-  "word": "צינור השקיה"
+  "id": "2qmsjawAfLXfPTeqFYc6",
+  "word": "תרנגול"
  },
  {
   "id": "2zb2PHWSbxwZkkkVQaal",
   "word": "סופרמן"
  },
  {
+  "id": "318sUAoThcsCx6AUVchH",
+  "word": "ירח"
+ },
+ {
   "id": "33Hkmt0v4HOg6e91yMHk",
-  "word": "כנר"
+  "word": "כינור"
  },
  {
   "id": "3DvtjZM97QQJ9jGWQKKX",
@@ -169,7 +153,7 @@
  },
  {
   "id": "3XNOoZwaqfRYQe3rGUKO",
-  "word": "כיסא גלגלים"
+  "word": "כסא גלגלים"
  },
  {
   "id": "3XgC8bq59ULER1M3Oh3O",
@@ -177,7 +161,7 @@
  },
  {
   "id": "3dA4YVCKX9uDitYbemA6",
-  "word": "פינים של באולינג"
+  "word": "באולינג"
  },
  {
   "id": "3gnZOTuCLe4DprrRZEpY",
@@ -188,24 +172,24 @@
   "word": "כבאית"
  },
  {
-  "id": "3sWLLZxQry8VzNPI5g8b",
-  "word": "מכונית נגררת"
+  "id": "3tM2Om7vbANB84Yy9uqe",
+  "word": "מכנסיים"
  },
  {
   "id": "3zc9vQgSDgrcbiSn5oSm",
-  "word": "זוהר צפוני"
+  "word": "סכין גילוח"
  },
  {
   "id": "4BhfLlluY2cd0uYqljbz",
-  "word": "כעכים"
+  "word": "סושי"
  },
  {
   "id": "4E0yfLfDExYZu42sFJ55",
   "word": "שנורקל"
  },
  {
-  "id": "4KDbijoMKVfRLy8qShsc",
-  "word": "רכבת קיטור"
+  "id": "4RE295eHWotPQm6rwnnk",
+  "word": "כריש"
  },
  {
   "id": "4dROiFBbOSb02LUk3jIl",
@@ -221,7 +205,7 @@
  },
  {
   "id": "4tUKKQjcov7cwUpr8Jem",
-  "word": "כביסה על חבל"
+  "word": "חבל כביסה"
  },
  {
   "id": "4tcZbISvr0hPzJ9twi5X",
@@ -229,11 +213,11 @@
  },
  {
   "id": "4tfPthdlJmNbehw6CssL",
-  "word": "אדם ישן"
+  "word": "מכונת תספורת"
  },
  {
   "id": "4xqwrTe7B3emyhH4QeDg",
-  "word": "משרוקית מסיבה"
+  "word": "משרוקית"
  },
  {
   "id": "50Yni1BrJkKZuib9cBNk",
@@ -241,7 +225,7 @@
  },
  {
   "id": "51j1IIkwyRoHszrHtFut",
-  "word": "מתנה עטופה"
+  "word": "מתנה"
  },
  {
   "id": "52oEfgMOPYTvidvzKHnC",
@@ -252,20 +236,20 @@
   "word": "מתעמל"
  },
  {
-  "id": "5VmdEadrhfR3AkZctkhG",
-  "word": "מצלמת וידאו"
- },
- {
   "id": "5iQXTCE8fGzHD5u0GVRq",
-  "word": "משאית ערבל"
- },
- {
-  "id": "5jkYcCXq298OF9o1gHEu",
-  "word": "מכונת כתיבה"
+  "word": "משאית זבל"
  },
  {
   "id": "5p9HeGf0RjvY4IzqsRmF",
-  "word": "מתאגרפים"
+  "word": "מתאגרף"
+ },
+ {
+  "id": "5zDWTmgnu5WMwEJSRobx",
+  "word": "מטריה"
+ },
+ {
+  "id": "6IL1sjBRUbQBe1TTSIiT",
+  "word": "תוכי"
  },
  {
   "id": "6UOEjSQMUgBVQwozDs1P",
@@ -292,12 +276,8 @@
   "word": "פעלולן"
  },
  {
-  "id": "6tcDIrfJbYHO3RkwGQGb",
-  "word": "צלחת לוויין"
- },
- {
   "id": "6vHuBzID9s6ykvbDAped",
-  "word": "חץ הכוונה"
+  "word": "חץ וקשת"
  },
  {
   "id": "6vgoG9NBQt8lBIQnxkxR",
@@ -305,23 +285,19 @@
  },
  {
   "id": "6w61WCIs8YLpRFk9LYja",
-  "word": "פעמון דלת"
+  "word": "אינטרקום"
  },
  {
   "id": "731ryWg342AA8X0lxfRb",
-  "word": "משקפת ים"
+  "word": "משקפת"
  },
  {
   "id": "785Sq0tAoSUiq6sjVJvR",
-  "word": "קלאפר"
+  "word": "קלסר"
  },
  {
   "id": "7AmeDg1aGqg08rDCM00z",
   "word": "לידה"
- },
- {
-  "id": "7D6elPxPrXHeicYToiW8",
-  "word": "כפפות גומי"
  },
  {
   "id": "7F9tTTgQ66HTlT2IoWhG",
@@ -332,16 +308,16 @@
   "word": "שבתאי"
  },
  {
+  "id": "7LUunbyXVZELrp7IGyeL",
+  "word": "אריה"
+ },
+ {
   "id": "7QYjPW1qqOekXKqsmqZ5",
   "word": "פיג׳מה"
  },
  {
   "id": "7cWVq7abT5FxAHSWsiJP",
   "word": "לובסטר"
- },
- {
-  "id": "7nxPomR5MIUULpZgtYBf",
-  "word": "מכונית תקועה בבוץ"
  },
  {
   "id": "7oqyJ3yoREkHuigZSw8p",
@@ -353,15 +329,7 @@
  },
  {
   "id": "7pd1mrTG9xdldEEUdSa4",
-  "word": "הצבעה בקלפי"
- },
- {
-  "id": "7wl5ljm9kqWLJK2JSYBY",
-  "word": "מטלית"
- },
- {
-  "id": "82VEbOHg170rbLc4rRjL",
-  "word": "קרון רכבת"
+  "word": "בקלפי"
  },
  {
   "id": "83tO5vaVn26uRSCwVkma",
@@ -381,7 +349,7 @@
  },
  {
   "id": "8DqQxMb5zhxMbrSObwZe",
-  "word": "אדם בוכה"
+  "word": "בוכה"
  },
  {
   "id": "8K3xx6sSdH2Kr4XGi086",
@@ -392,6 +360,10 @@
   "word": "קונפטי"
  },
  {
+  "id": "8P5DRVVs9BaQSaxwARVA",
+  "word": "נחש"
+ },
+ {
   "id": "8Qb5qHvbACHKDaE9CmXW",
   "word": "גלידה"
  },
@@ -400,16 +372,12 @@
   "word": "צלחת מעופפת"
  },
  {
-  "id": "8aWX6BAaUfWvAQx9Zrja",
-  "word": "מחיאות כפיים"
- },
- {
   "id": "8brxXxL3Vvl7RgHceMqf",
   "word": "קקי"
  },
  {
   "id": "8oNG9KWbnKwWD5TxrDeK",
-  "word": "קוסם עם ארנב"
+  "word": "ארנב"
  },
  {
   "id": "8sPXF6HvuBlONJUOWeN4",
@@ -418,10 +386,6 @@
  {
   "id": "8ttp3n2Vvt56dz4mQGUI",
   "word": "מאוורר תקרה"
- },
- {
-  "id": "8xBV4y9i7zrzmojMGtxB",
-  "word": "מתלה מעילים"
  },
  {
   "id": "96mB9WUbaYOkTAqtSgve",
@@ -472,16 +436,8 @@
   "word": "טוסטר"
  },
  {
-  "id": "AALnRB4ULe73TvC3N4sY",
-  "word": "שעון כיס"
- },
- {
-  "id": "AEyhIdKueJbfXQEpaIha",
-  "word": "מנורת לילה"
- },
- {
   "id": "ANEXVXFV4ItxxPCeFHVv",
-  "word": "הר מושלג"
+  "word": "סקי"
  },
  {
   "id": "AQcLAMTt053sbIIKgxAe",
@@ -513,15 +469,19 @@
  },
  {
   "id": "AtCHOp20GsSR7PSatET6",
-  "word": "מקלות סיני"
+  "word": "צופסטיקס"
  },
  {
   "id": "AvUxpqN0u1yQtLSQtMGk",
-  "word": "מחבט בייסבול"
+  "word": "בייסבול"
  },
  {
   "id": "BG2dUqgOWLWU1JvD1cM4",
   "word": "שדון"
+ },
+ {
+  "id": "BU6wTEhzrGMfAxXMIxhW",
+  "word": "נקניקייה"
  },
  {
   "id": "BU7dKKpu1gAWKmbmAiKr",
@@ -529,15 +489,19 @@
  },
  {
   "id": "BWdSNI1KcTaLsdLJJANy",
-  "word": "טורבינת רוח"
+  "word": "טורבינה"
  },
  {
   "id": "BWjK5b11zHiO8NQzvRdY",
-  "word": "עגלת סופר"
+  "word": "עגלת"
  },
  {
   "id": "BX7NI5cEL6woWp0P8ivI",
   "word": "כבאי"
+ },
+ {
+  "id": "BckRh9ZhI9ZXkNk6KHtq",
+  "word": "שלד"
  },
  {
   "id": "BfFeoV25SB9V7oB84Sw6",
@@ -548,16 +512,16 @@
   "word": "אטב כביסה"
  },
  {
-  "id": "BqlX4pAUVLvu76C2f8Bm",
-  "word": "כס מלכות"
- },
- {
   "id": "BsX4d7eJP6RAh3RvqiKG",
   "word": "אסם"
  },
  {
   "id": "BucgjPfqfyKDkpNWBgOi",
   "word": "כובע שף"
+ },
+ {
+  "id": "BvtCXlbXdkU5VhjmOMxf",
+  "word": "עוגיות"
  },
  {
   "id": "C1JF0VVvJ9gKyqxoM7CL",
@@ -569,15 +533,11 @@
  },
  {
   "id": "C4B9GWvzjJQB7d1KRVue",
-  "word": "מדורה עם מרשמלו"
- },
- {
-  "id": "C5Kc3cYuXBa1gyFcmPGA",
-  "word": "רעידת אדמה"
+  "word": "מרשמלו"
  },
  {
   "id": "CArTIutyzd4xNeagGMYi",
-  "word": "שעון שמש"
+  "word": "קרני שמש"
  },
  {
   "id": "CKuWA1BOz37HC1dCGHUB",
@@ -600,10 +560,6 @@
   "word": "היפופוטם"
  },
  {
-  "id": "Cfd4bvIw4mdI5Ke04iJb",
-  "word": "קרש קפיצה"
- },
- {
   "id": "Cg3fiq8J73VIyWPfQMhb",
   "word": "אסטרונאוט"
  },
@@ -614,6 +570,10 @@
  {
   "id": "Ck3EVDKfbSb2CHfKkbsP",
   "word": "נעלי עקב"
+ },
+ {
+  "id": "D1cwkKCyFfxO6zUvjK8p",
+  "word": "עכבר"
  },
  {
   "id": "D6wcd0yEndPyAllUlZpQ",
@@ -632,10 +592,6 @@
   "word": "מזרן יוגה"
  },
  {
-  "id": "DbuqukNonBmw1Fd6PlI5",
-  "word": "שטיח מעופף"
- },
- {
   "id": "DhmQGMyRC7VmbjcENFMj",
   "word": "מנגל"
  },
@@ -648,8 +604,12 @@
   "word": "גלימה"
  },
  {
+  "id": "E3lVzI8P7PAkFIXarM6J",
+  "word": "מכשף"
+ },
+ {
   "id": "E8GwZFB6vYcvn2l6kFuF",
-  "word": "מסיבת הפתעה"
+  "word": "שש בש"
  },
  {
   "id": "EBl579ZiPUntYE4nD8Il",
@@ -661,7 +621,7 @@
  },
  {
   "id": "ESKSc8hjxF4pJMVGVPce",
-  "word": "בלש עם זכוכית מגדלת"
+  "word": "זכוכית מגדלת"
  },
  {
   "id": "EU1jQKQLdhblLqZnMyxy",
@@ -684,8 +644,8 @@
   "word": "כוכב נופל"
  },
  {
-  "id": "EhDgnfcoO8GU1NkZitWK",
-  "word": "קלף מלך"
+  "id": "EpEC7vIiLjg5L7Hmym4O",
+  "word": "שבלול"
  },
  {
   "id": "F1M1Bs1WBdEhrRmcLuDB",
@@ -697,19 +657,15 @@
  },
  {
   "id": "F6ihLqUKRSvhfJOcnVyu",
-  "word": "מערכת השמש"
+  "word": "גלקסיה"
  },
  {
   "id": "FBuYVkrzIHGgiqtMeSxE",
-  "word": "אדם נוחר"
+  "word": "שקע"
  },
  {
   "id": "FQJXNahZnu3oKevHBXdz",
   "word": "צבעוני"
- },
- {
-  "id": "FXkQKW51AIQuhwZ7hLI9",
-  "word": "כובע גרב"
  },
  {
   "id": "FYn1DANqSUb3ykL8pAR5",
@@ -753,7 +709,7 @@
  },
  {
   "id": "GWB4MAGYfZKeZQWJmG2x",
-  "word": "מטר מתקפל"
+  "word": "מטר"
  },
  {
   "id": "GaSEQTyvmInndUs1JbUT",
@@ -761,7 +717,7 @@
  },
  {
   "id": "GbeThREKuX2zpbC57m4O",
-  "word": "מוט הרמה"
+  "word": "אתלטיקה"
  },
  {
   "id": "GgEtycKepQaNPHNtjz1L",
@@ -777,23 +733,19 @@
  },
  {
   "id": "Gus1LfKGV7dVJC4FzNLq",
-  "word": "עלה שלכת"
+  "word": "שלכת"
  },
  {
   "id": "Guuw05CGnw1CCfgNkvc2",
   "word": "החומה הסינית"
  },
  {
-  "id": "H4T10JTUY4sAIDAmoTqc",
-  "word": "נר"
- },
- {
   "id": "H6Edc0gi8hQXUqo67VzU",
   "word": "אננס"
  },
  {
-  "id": "H9NPJddzNlcfhDb84wcp",
-  "word": "גולש גלים"
+  "id": "H8FUPQRhlQvnoa2mtDOX",
+  "word": "אבטיח"
  },
  {
   "id": "HFCEh5pJEtKHQP1m2WoF",
@@ -828,10 +780,6 @@
   "word": "ענק"
  },
  {
-  "id": "Hs4p3v0DMUkFon6GD8Pl",
-  "word": "דלי צבע"
- },
- {
   "id": "HubCOyWzbhBwagqnMooj",
   "word": "בית קברות"
  },
@@ -845,15 +793,7 @@
  },
  {
   "id": "I8xPmQw6IahFeqORG1Uu",
-  "word": "זכוכית מגדלת"
- },
- {
-  "id": "IPH4jMO692f7RPfgsuHE",
-  "word": "כלב ים"
- },
- {
-  "id": "IYFIsb8w5hf1eUzbcjCc",
-  "word": "כובע קש"
+  "word": "כיריים"
  },
  {
   "id": "IkcI4VsoprFxB52JEAz8",
@@ -876,16 +816,8 @@
   "word": "תיבת נוח"
  },
  {
-  "id": "JLa4FC5WwzQ2s9gLL7vR",
-  "word": "עגלת יד"
- },
- {
   "id": "JdSVrbwMDtpiaiiiCOXM",
-  "word": "סירת משוטים"
- },
- {
-  "id": "JinAusa9wPUwvqNNFity",
-  "word": "ספסל בפארק"
+  "word": "קיאק"
  },
  {
   "id": "JivrtYevjgnX42wqNLmT",
@@ -902,10 +834,6 @@
  {
   "id": "Jvf74Nl1wZEYFQEyJZ4n",
   "word": "מגב"
- },
- {
-  "id": "JyqUa68vtQ1KHNT4AECa",
-  "word": "אדם כועס"
  },
  {
   "id": "JzvMz5WAg5920uX0yFGP",
@@ -928,10 +856,6 @@
   "word": "מצפן"
  },
  {
-  "id": "KDkt9bh6JxFvWhUdqJTf",
-  "word": "כיסא נוח"
- },
- {
   "id": "KFTjOOzcfxgUGDIY5CpV",
   "word": "ברז כיבוי"
  },
@@ -942,10 +866,6 @@
  {
   "id": "KTlrjeeRo1ecHwr7yiKh",
   "word": "חדר כושר"
- },
- {
-  "id": "KTtHK7IrQ43lVPfnqW1M",
-  "word": "כיף"
  },
  {
   "id": "KbvZngMgQcXtdjwovwa7",
@@ -961,7 +881,7 @@
  },
  {
   "id": "Kvqn1jbcxL7GLGUliUzL",
-  "word": "עניבת פרפר"
+  "word": "פפיון"
  },
  {
   "id": "KyEfeZPrbjNC7bM2lEwb",
@@ -981,31 +901,27 @@
  },
  {
   "id": "LIisxE7Pd333GH9BoZsc",
-  "word": "פקק תנועה"
- },
- {
-  "id": "LRfa6BI7soucO6tZdgY9",
-  "word": "מצנח רחיפה"
+  "word": "פקק"
  },
  {
   "id": "LeoJkW5jA2h9mzLt4yJO",
   "word": "דובדבן"
  },
  {
+  "id": "LmvJ48R0AcwPyBQGoLzR",
+  "word": "עכביש"
+ },
+ {
   "id": "LnpWEDCn1xL8BOJCF9FU",
   "word": "אקדח מים"
  },
  {
-  "id": "Lua5jiOJl6wCNoeCW3H3",
-  "word": "מנצח תזמורת"
- },
- {
-  "id": "MBS88e2YEFGQUhAU845a",
-  "word": "ליקוי ירח"
- },
- {
   "id": "MGWMNCJ8xYc8P3fViOOc",
   "word": "מועדון"
+ },
+ {
+  "id": "MHyIkQfjNZgYMUERGyWK",
+  "word": "מגדל שמירה"
  },
  {
   "id": "MLDxrwXAYE8O8LMm0oZW",
@@ -1016,8 +932,8 @@
   "word": "כדור באולינג"
  },
  {
-  "id": "MSZmetmpuEJxMVpyUy1c",
-  "word": "כתר נסיכה"
+  "id": "Mbmn3nI1lmDorVMg6k9u",
+  "word": "שעון יד"
  },
  {
   "id": "Mmt2Mr1OdjSWkhCwrsnT",
@@ -1052,20 +968,16 @@
   "word": "אוטו"
  },
  {
-  "id": "OMGh3Qoyo2pqZpfBgVSv",
-  "word": "מזוודה אבודה"
- },
- {
   "id": "ONwTXYr5MpfOXILN9CiZ",
   "word": "רחפן"
  },
  {
   "id": "OXsH9dIc3pKVy81MbxN6",
-  "word": "כדור פוטבול"
+  "word": "פוטבול"
  },
  {
   "id": "Ol4DOE5KDtCoNTcoEQ5o",
-  "word": "מברשת צבע"
+  "word": "מכחול"
  },
  {
   "id": "OmHaJmdbIn3HhCxJuSsU",
@@ -1088,6 +1000,10 @@
   "word": "פסי רכבת"
  },
  {
+  "id": "PF7MZEyoX5v3PbD4aBQu",
+  "word": "חולצה"
+ },
+ {
   "id": "PHGbK2qRp3QfeutZ44Ir",
   "word": "חלון"
  },
@@ -1098,10 +1014,6 @@
  {
   "id": "PQEuvItuYI8DN7LVYvsP",
   "word": "מכסחת דשא"
- },
- {
-  "id": "Pc49Rzr6mg4ubDSM7Gba",
-  "word": "חור שחור"
  },
  {
   "id": "PkAa0atXdABM8EtNWSho",
@@ -1116,8 +1028,8 @@
   "word": "צרצר"
  },
  {
-  "id": "QAh9wJYsgxh2aH9pRe6h",
-  "word": "גשר תלוי"
+  "id": "QCD5M3YgF6DbbNAOXHIe",
+  "word": "משקפיים"
  },
  {
   "id": "QDsG1ZQbzZoj2Bi0HEcv",
@@ -1148,44 +1060,20 @@
   "word": "תיון"
  },
  {
-  "id": "QrOt5xJxsWWYue8kHjCH",
-  "word": "כיכר תנועה"
- },
- {
   "id": "Qw6THHsdlsoGnT7SIJT1",
   "word": "מסננת"
- },
- {
-  "id": "QwUKch3FnskSOTaLqq13",
-  "word": "גלשן"
- },
- {
-  "id": "REuhcpVpTIsNu37FiUCY",
-  "word": "מגפי גשם"
  },
  {
   "id": "RJWNuLNzkPadfgZKbxnv",
   "word": "צונח"
  },
  {
-  "id": "RMthbjYgPoZbgamOJBEW",
-  "word": "מעיל גשם"
- },
- {
   "id": "RQwcyMUR1PVFl07gEiV3",
   "word": "מטאור"
  },
  {
-  "id": "RVVpqUAKVkaXqiqfJg2p",
-  "word": "פיראט"
- },
- {
-  "id": "RXAE2P3rbWrlz9iKacPG",
-  "word": "פינגווינים על קרח"
- },
- {
-  "id": "RbySUO6OQ73TfSpduYcb",
-  "word": "כבאי עם צינור"
+  "id": "RZ2xg4My688riqh4FYL8",
+  "word": "גמד"
  },
  {
   "id": "RcpKufbwFZk0ws1e6onZ",
@@ -1194,10 +1082,6 @@
  {
   "id": "Rfg1Si17WFs0fKUAqVXc",
   "word": "דוב קוטב"
- },
- {
-  "id": "RjfgieKC0dSgdfpiuokq",
-  "word": "משאית זבל"
  },
  {
   "id": "RqowrcANlGcuVW06ezhd",
@@ -1212,14 +1096,6 @@
   "word": "אי "
  },
  {
-  "id": "RwwIWb3Vht1QhIVZE7e0",
-  "word": "שחקן כדורסל"
- },
- {
-  "id": "S5tZxiqEQquUcTkkYM6F",
-  "word": "רופא עם סטטוסקופ"
- },
- {
   "id": "S8Jp82uSY1nS9i3Z65mf",
   "word": "גלגליות"
  },
@@ -1228,24 +1104,12 @@
   "word": "בגד ים"
  },
  {
-  "id": "SD6DbgTFQ2uCWq96BpYf",
-  "word": "שומר מלכה"
- },
- {
   "id": "SIlsGCclufdYY93p2X2R",
   "word": "כף יד"
  },
  {
-  "id": "SN6FfEMclUVk0LCUkl0b",
-  "word": "אדם מחליק על בננה"
- },
- {
   "id": "SRXvzg03pE1QSCjq3u04",
   "word": "שיניים"
- },
- {
-  "id": "SsqJFCyiUPJGbENuD1OM",
-  "word": "חנייה כפולה"
  },
  {
   "id": "SxJpUnONkUM5rciWxVVp",
@@ -1272,10 +1136,6 @@
   "word": "פיה"
  },
  {
-  "id": "UGpjharFUi0udbCR0vSs",
-  "word": "מטר"
- },
- {
   "id": "UHUYgRwAYv1iRQBn5BCF",
   "word": "קורי עכביש"
  },
@@ -1284,24 +1144,12 @@
   "word": "ניבתן"
  },
  {
-  "id": "UU0vEzKkntKWHiKq1uxT",
-  "word": "מאלף אריות"
- },
- {
-  "id": "UXQy3a0jFmdZXJIPC67U",
-  "word": "טחנת רוח"
- },
- {
-  "id": "UY4qNKBLEFChsJiTluMy",
-  "word": "רוח רפאים"
- },
- {
   "id": "UYJSx8bRBRqYgq7dXh7a",
   "word": "משקפי שמש"
  },
  {
-  "id": "UaGIenBDEUhGduUG7JA2",
-  "word": "מפלצת"
+  "id": "Uh1p2Rv1QHn5yLDlShl5",
+  "word": "מנורה"
  },
  {
   "id": "UlVNnnOKbpTlmS5FDBGt",
@@ -1360,16 +1208,8 @@
   "word": "פסנתר"
  },
  {
-  "id": "WEmwmEm59scV84hF6ZPy",
-  "word": "תא טלפון"
- },
- {
   "id": "WIyrmHEeDVbTooppnMy9",
   "word": "את חפירה"
- },
- {
-  "id": "WQ4OKciTHpcopKY6agGu",
-  "word": "שדה תעופה"
  },
  {
   "id": "WTciG1BBh8ICJFLWey7K",
@@ -1400,36 +1240,20 @@
   "word": "עטלף"
  },
  {
-  "id": "Wyrus8d5njxfVYX9s2b8",
-  "word": "בת ים"
- },
- {
   "id": "XMDEiF9vDfGpj7y9pMNq",
   "word": "חכה"
- },
- {
-  "id": "XQyvv9IexWlnziwV9cip",
-  "word": "באר נפט"
  },
  {
   "id": "XXZHHI5dqPVrr8i0luVR",
   "word": "דיסק"
  },
  {
-  "id": "XjJ48Zs6mQ0tSQTakYwx",
-  "word": "מתנה"
- },
- {
-  "id": "Xud5rbGKa7JTB1aNYY13",
-  "word": "אדם מטייל עם כלב"
+  "id": "XZhG39pbJ61fkAd286XE",
+  "word": "גמל"
  },
  {
   "id": "XvLwrgiyR9PsKvcOSEPD",
   "word": "פטיש"
- },
- {
-  "id": "Xw0BOr7L6V9YvZsR3NKm",
-  "word": "כפית עץ"
  },
  {
   "id": "Xyor8DDjHbPiktSMkOhu",
@@ -1456,14 +1280,6 @@
   "word": "סנאי"
  },
  {
-  "id": "YJUxVmH45kMPUcrE2IxL",
-  "word": "מסגרת תמונה"
- },
- {
-  "id": "YWRZE5rw13LNvTDYwgZv",
-  "word": "אדם מפחד"
- },
- {
   "id": "YXVn1xtpxNaXSytB7PDt",
   "word": "עגלת תינוק"
  },
@@ -1484,6 +1300,10 @@
   "word": "שאוורמה"
  },
  {
+  "id": "Z7X4zeWUBs5pMeAT0KF5",
+  "word": "גרביים"
+ },
+ {
   "id": "ZGvVRRgfwmbkLG9IjJfA",
   "word": "מחבט טניס"
  },
@@ -1492,12 +1312,8 @@
   "word": "נווה מדבר"
  },
  {
-  "id": "ZtdGhIOnIwu56toBEWFs",
-  "word": "פנס ראש"
- },
- {
   "id": "_meta",
-  "version": 1
+  "version": 4
  },
  {
   "id": "a2aLfatPrTukNpSLV9WN",
@@ -1506,10 +1322,6 @@
  {
   "id": "a3hkTmDz6Qk4W5fHiNfG",
   "word": "מטוס"
- },
- {
-  "id": "aBudNieqGEsRbaecPxlm",
-  "word": "אח בוערת"
  },
  {
   "id": "aGdqFNh1kyy6GbDiFbVx",
@@ -1524,24 +1336,8 @@
   "word": "אסטרואיד"
  },
  {
-  "id": "aRWI4xjNNSq1P1noFgrz",
-  "word": "שטיח כניסה"
- },
- {
-  "id": "aS1aMLbFNOXKyYdPGc3a",
-  "word": "כדור בדולח"
- },
- {
   "id": "aVp6bvlYk1ym1O5rrNxC",
   "word": "פריסבי"
- },
- {
-  "id": "b06e2RdSxNZOvnJTbzU2",
-  "word": "תינוק זוחל"
- },
- {
-  "id": "b0NgAUe1zECtms2ALjvM",
-  "word": "שוטר תנועה"
  },
  {
   "id": "b3qlFPvFcEWG2Qwt3ejD",
@@ -1564,16 +1360,12 @@
   "word": "להטוטן"
  },
  {
+  "id": "bXmEB2dDff50Q0WyyhOP",
+  "word": "בקבוק"
+ },
+ {
   "id": "bc2gjyUkfu640bByrojX",
   "word": "דולפין"
- },
- {
-  "id": "bglZcnr5GMmRh92attaI",
-  "word": "קן ציפורים"
- },
- {
-  "id": "bl4vRuiJKQtxzsDS4vnR",
-  "word": "זמר עם מיקרופון"
  },
  {
   "id": "by7je0xxyrRw0R1BWJM5",
@@ -1589,11 +1381,7 @@
  },
  {
   "id": "cAKLWwHFUq3bth7ojNVq",
-  "word": "ניידת משטרה"
- },
- {
-  "id": "cJPSm0vpbcZ3Aqsi24LU",
-  "word": "טיול אופניים"
+  "word": "ניידת"
  },
  {
   "id": "cRTLkLa62yIiA26bIJb7",
@@ -1640,20 +1428,16 @@
   "word": "גשר עץ"
  },
  {
+  "id": "eFzQxJqm1ncvjQc8g75L",
+  "word": "כוס"
+ },
+ {
   "id": "eatuCdbORt6tOI53x8Vb",
   "word": "אופני כושר"
  },
  {
-  "id": "efSRZcGcfVbqziPti7fT",
-  "word": "מנורת קסמים"
- },
- {
   "id": "f11aMxZKBBzooF647lb9",
   "word": "קרוסלה"
- },
- {
-  "id": "f67z2Xsit3RSad2MqRAD",
-  "word": "קשת וחץ"
  },
  {
   "id": "fGpAq9aSoM03rtFf7fAe",
@@ -1676,10 +1460,6 @@
   "word": "בלון"
  },
  {
-  "id": "fvjsSvy6MGV6VlDfZkrn",
-  "word": "כפיל"
- },
- {
   "id": "fwF65xApZt2M88BK8n0h",
   "word": "טאג׳ מהאל"
  },
@@ -1696,20 +1476,12 @@
   "word": "מטוס נייר"
  },
  {
-  "id": "gDs2s8NdRtTfC5V0BWon",
-  "word": "סבתא סורגת"
- },
- {
   "id": "gHI1f7k23QWlI4wCaT7F",
   "word": "תיק "
  },
  {
   "id": "gMHrDWklvzTBEfmCV714",
   "word": "קנקן"
- },
- {
-  "id": "gQSkuHs55srHrUpZFMNx",
-  "word": "גלגלת צבע"
  },
  {
   "id": "gTg8eiM5IZ2Club7WQrz",
@@ -1740,16 +1512,12 @@
   "word": "אצטרובל"
  },
  {
-  "id": "hRtkchZwZkXi6gTvv9ds",
-  "word": "ילד בונה מגדל"
+  "id": "hfI1Ddz5UyrqPnivgtWs",
+  "word": "מפתח"
  },
  {
   "id": "hhNvG0FLhjmuspYWJ6Na",
   "word": "מגבעת"
- },
- {
-  "id": "hlcFwgcwNFFXsVk2vSdK",
-  "word": "בקתת עץ"
  },
  {
   "id": "hyfuGMVN5iQsHgufHTHO",
@@ -1764,20 +1532,8 @@
   "word": "נגר"
  },
  {
-  "id": "iVOlx4PeaNOOAhOp2707",
-  "word": "רקדנית בלט"
- },
- {
   "id": "iX28VkptomntRKBdusBV",
   "word": "סוכת מציל"
- },
- {
-  "id": "iZ6RvrMV7D7rmyGpDd5c",
-  "word": "בידוק בשדה תעופה"
- },
- {
-  "id": "icgLSWfvkXvnko6kaAaB",
-  "word": "סרט צילום"
  },
  {
   "id": "igWLNf1QluTOpfAEfEpN",
@@ -1788,10 +1544,6 @@
   "word": "גורילה"
  },
  {
-  "id": "j2X0l4iTgWh3Ej3feSvr",
-  "word": "מטפס הרים"
- },
- {
   "id": "j5q4X6iWkupAGIXkFzUK",
   "word": "מקל אוזניים"
  },
@@ -1800,16 +1552,8 @@
   "word": "מטקות"
  },
  {
-  "id": "jujV0hee3A7jE7ABiJZe",
-  "word": "נסיעה ברכבת"
- },
- {
-  "id": "kJZvL6ZFTL9IZK8b4uNS",
-  "word": "נהר"
- },
- {
-  "id": "kXggWsrlWteiAsy6awE5",
-  "word": "תוכי"
+  "id": "k2u58kqMeDzUnHt7I5kC",
+  "word": "מספריים"
  },
  {
   "id": "kYLwE0hxeoOahLzKXPEy",
@@ -1832,28 +1576,16 @@
   "word": "גלים"
  },
  {
-  "id": "kuZYm0meZ2NdJ6WgqxGh",
-  "word": "צייר עם כן ציור"
- },
- {
   "id": "kxR8IrMQU43mW6wu1hDq",
   "word": "קומקום"
  },
  {
   "id": "kzcF1csNTXFAm7igTavE",
-  "word": "מייבש שיער"
+  "word": "פן"
  },
  {
   "id": "l17u8ZNopygszYBFWiBR",
   "word": "גשר"
- },
- {
-  "id": "l1VPyK8RbDFd7O74EqJZ",
-  "word": "הפסקת חשמל"
- },
- {
-  "id": "l4lLnD19hFFS84vGZ8VX",
-  "word": "רוכב סוסים"
  },
  {
   "id": "l8u7mOwrP2JESiWDnQEA",
@@ -1880,20 +1612,20 @@
   "word": "חגב"
  },
  {
+  "id": "ldnWDydXaHWg6o4hJzKa",
+  "word": "לימון"
+ },
+ {
   "id": "lek4gybuHeP5nAtR0NsY",
-  "word": "אדם מתעטש"
+  "word": "אפצ'י"
  },
  {
   "id": "lexqbPW0C8eNOa9dlsvh",
   "word": "בואש"
  },
  {
-  "id": "lqO9VoALoJTwPBCOjUhe",
-  "word": "הולך על חבל"
- },
- {
-  "id": "lxCHpAJVqEbIwyUKgV38",
-  "word": "תמרור עצור"
+  "id": "lkOytcqyrjhuxM1OlB3d",
+  "word": "מלאך"
  },
  {
   "id": "lzKz9NxEcuUgtsL8HTsD",
@@ -1924,10 +1656,6 @@
   "word": "מסור"
  },
  {
-  "id": "mPOI3QUjnDPVnQt6MHqO",
-  "word": "פסגה עם דגל"
- },
- {
   "id": "mQBbvVGBXuCBTHbYbamW",
   "word": "קקטוס"
  },
@@ -1945,15 +1673,11 @@
  },
  {
   "id": "mc8kwryHtOSLLmcAgLAh",
-  "word": "אדם מזיע"
+  "word": "זיעה"
  },
  {
   "id": "mdGa8cix1Y7Uo9CgmJ9r",
   "word": "מגילה"
- },
- {
-  "id": "mjEdEJXKV0wG7asqTBpK",
-  "word": "מנהרה בהר"
  },
  {
   "id": "mjvg0zaQD3oZNfjQ2tBX",
@@ -1961,15 +1685,11 @@
  },
  {
   "id": "mm2Rllzz3x4RbhB5NZSo",
-  "word": "אדם מתאהב"
+  "word": "אהבה"
  },
  {
-  "id": "mszhq9EjxjOcxnhxLknW",
-  "word": "אדם נופל"
- },
- {
-  "id": "nCcbcQWdzKEp7If2VPXL",
-  "word": "סולם"
+  "id": "n6uAhmXwEQgStecAsA1G",
+  "word": "פרפר"
  },
  {
   "id": "nF0Hj8kkWfMgGuSscVhe",
@@ -1980,28 +1700,8 @@
   "word": "מחשב"
  },
  {
-  "id": "nMHsubqc6dEKKJmtyZrZ",
-  "word": "בקבוק עם מכתב"
- },
- {
   "id": "nOaHqNOIDAgKi0dNjcYP",
-  "word": "אחות עם מזרק"
- },
- {
-  "id": "nRckDdbb7uapL2JdvVMU",
-  "word": "סל כביסה"
- },
- {
-  "id": "nWzuCxQBD1HxZIIbFcI2",
-  "word": "גלגל ים"
- },
- {
-  "id": "no9fHyAdrFdtRXiqKFcP",
-  "word": "מחבת עם חביתה"
- },
- {
-  "id": "nozDnZd4NcHWcfh9NiwC",
-  "word": "עינית"
+  "word": "מזרק"
  },
  {
   "id": "npLiOW3ELFRnLIZ0HoOb",
@@ -2024,20 +1724,12 @@
   "word": "רועה צאן"
  },
  {
-  "id": "ocm5qiyPc4nMxUfD09xy",
-  "word": "שלט אזהרה"
- },
- {
   "id": "odtTRsuzOnMLSLIAjmOG",
   "word": "הקולוסיאום"
  },
  {
   "id": "onQKzZoUynq4Zna12rlP",
   "word": "נעליים"
- },
- {
-  "id": "ophDAgqxYX3px2iEI4UN",
-  "word": "אדם מהופנט"
  },
  {
   "id": "oprUtg1WtaTS8L3hpHum",
@@ -2064,20 +1756,12 @@
   "word": "גרף"
  },
  {
-  "id": "peqdoZOXBE1tvnNgC8Fy",
-  "word": "טקס סיום"
- },
- {
-  "id": "pf7kCusBRkbo9wl6Uqjc",
-  "word": "אדם רועד מקור"
- },
- {
-  "id": "pgfFhyVI1jz2Ohn7pkQI",
-  "word": "מקל אוזניים"
- },
- {
   "id": "pofKb0lYzAQoMkyfGYfN",
   "word": "מגהץ"
+ },
+ {
+  "id": "psC1dHkN1HdX9MOtjItD",
+  "word": "צב"
  },
  {
   "id": "psNg5hXYa1i8U64RYnlP",
@@ -2086,6 +1770,10 @@
  {
   "id": "pseAfBQdhfIZRWJK9Wwi",
   "word": "נשר"
+ },
+ {
+  "id": "ptxK90JzZ6TovhET4P9k",
+  "word": "נורה"
  },
  {
   "id": "q10FmrYem6Ao2ADyp7LA",
@@ -2104,10 +1792,6 @@
   "word": "סופגנייה"
  },
  {
-  "id": "qAKgrXGUgmtZ1jfcNdQ3",
-  "word": "פרת משה רבנו"
- },
- {
   "id": "qUiHarJn6syO9AmOVCak",
   "word": "אביר"
  },
@@ -2120,12 +1804,12 @@
   "word": "וילון"
  },
  {
-  "id": "qtkUUGZXgjzaLYdogFdS",
-  "word": "תות"
+  "id": "qnbKoJ8zIa72qxJmeOc4",
+  "word": "ג׳ירפה"
  },
  {
-  "id": "qvzLdAALNLhPaIOggt2Q",
-  "word": "רובה צעצוע"
+  "id": "qtkUUGZXgjzaLYdogFdS",
+  "word": "תות"
  },
  {
   "id": "r1ylqMM9IrMnyB95Zk8O",
@@ -2138,10 +1822,6 @@
  {
   "id": "rAyyAXh2qvikYMDaMcqX",
   "word": "מלך"
- },
- {
-  "id": "rLLpuvWjEFsNmC8xs2Yd",
-  "word": "שעון קיר"
  },
  {
   "id": "rMwBfsNmLg8jTi8jzwnF",
@@ -2168,16 +1848,8 @@
   "word": "מזחלת"
  },
  {
-  "id": "ruXLbh47zJ7cw4bcdXVx",
-  "word": "פתית שלג"
- },
- {
   "id": "rxO13es0wkoCYeBoekGT",
   "word": "סיגריה"
- },
- {
-  "id": "s2VnJothcKg1yh0zO9Ir",
-  "word": "סיר לחץ"
  },
  {
   "id": "s5O6kBKnxwCT2qxaqNNI",
@@ -2188,10 +1860,6 @@
   "word": "פקס"
  },
  {
-  "id": "sL2OFmOm0zr5Gzm1tZWr",
-  "word": "שופט עם משרוקית"
- },
- {
   "id": "sLnp7zs2hixr4VPV2Ucp",
   "word": "רמזור"
  },
@@ -2200,16 +1868,12 @@
   "word": "משפך"
  },
  {
-  "id": "sbaT7cKbs5QQIPQAYg58",
-  "word": "שני אנשים מתחבקים"
+  "id": "slcKwS9uVuZVf4cCTsWI",
+  "word": "גזר"
  },
  {
   "id": "sn9GaAsT8Xtmrv9rqQop",
   "word": "בלוט"
- },
- {
-  "id": "spQhgK7FsIrO2pd3kkkp",
-  "word": "תיבת אוצר"
  },
  {
   "id": "srWJGZtrgfpbqpGHQZUs",
@@ -2220,24 +1884,12 @@
   "word": "איש שלג"
  },
  {
-  "id": "tqmSTEk35CY19kXYZ3cB",
-  "word": "שביל בהרים"
- },
- {
-  "id": "tzk157xSnmCpIQWbHZvm",
-  "word": "מפת עולם"
- },
- {
   "id": "u2ur74EX1WWDOLthoJ3d",
-  "word": "בית על העץ"
+  "word": "בית עץ"
  },
  {
   "id": "u5RnEG6JjC3CjbL1L656",
   "word": "גינת כלבים"
- },
- {
-  "id": "uC0yVW3yvqiesAzCG78c",
-  "word": "רשת דייגים"
  },
  {
   "id": "uC6li1MqyrHIUqZzNqIN",
@@ -2248,20 +1900,8 @@
   "word": "בלון גז"
  },
  {
-  "id": "uMuBJR3gjwPf5kI87M3e",
-  "word": "מסוק חילוץ"
- },
- {
   "id": "ufNXStJH1nVscoNJv9Or",
   "word": "שמשייה"
- },
- {
-  "id": "uhtvRWMepScLYgfLTb4I",
-  "word": "משקולת"
- },
- {
-  "id": "ukTtql5ctixNseX5opWW",
-  "word": "מטחנת פלפל"
  },
  {
   "id": "ullxD6DeTAkC62AxzIlT",
@@ -2300,24 +1940,12 @@
   "word": "שעון מעורר"
  },
  {
-  "id": "w8DvcOXG4nEwPm0yOqbH",
-  "word": "משקפת"
- },
- {
-  "id": "wHTyonfTkT3KCHPq4jmW",
-  "word": "רופא שיניים"
- },
- {
   "id": "wIuoLMcudLKNFeVeBYpW",
   "word": "עפיפון"
  },
  {
-  "id": "wPnlXmxrswhIKT328wrL",
-  "word": "גלידה"
- },
- {
-  "id": "wzf75Qmc6XKtM6g9mMCD",
-  "word": "צוללן עם בלון חמצן"
+  "id": "wUCIRuuTiu89ZmhzZOg3",
+  "word": "כובע"
  },
  {
   "id": "x4ibL2ttsGIbgLEIJ8z3",
@@ -2332,8 +1960,8 @@
   "word": "טרקטור"
  },
  {
-  "id": "xI681cJFjH2pzeeemQDR",
-  "word": "כובע קוסם"
+  "id": "xJ2oYCm3wsrjNxWQyadT",
+  "word": "דבורה"
  },
  {
   "id": "xVRy4htREtaYWYM6Z9Vg",
@@ -2344,16 +1972,8 @@
   "word": "פטרייה"
  },
  {
-  "id": "xpyTtCjiVNapiQEqof97",
-  "word": "משאית גרר"
- },
- {
-  "id": "xxQADkYqUlcYiAlEfxoj",
-  "word": "אדם צוחק"
- },
- {
   "id": "xy3idoF1eoZcwtEW1ZZy",
-  "word": "חבל קפיצה"
+  "word": "דילגית"
  },
  {
   "id": "y3HqRc7sSicLLVKIukiu",
@@ -2366,14 +1986,6 @@
  {
   "id": "yAHR0ejqwcnHNkc6dL9Z",
   "word": "מנתח"
- },
- {
-  "id": "ybzBzazIX1mjPVZ1XZaq",
-  "word": "מגדל בבל"
- },
- {
-  "id": "ydE2dPaOf0w545y6HLiX",
-  "word": "תאונת דרכים"
  },
  {
   "id": "ydTzHDLea8SziCfvwPro",
@@ -2392,12 +2004,12 @@
   "word": "קלפים"
  },
  {
-  "id": "z3yMWlc7Q47xCo8HbaCf",
-  "word": "שלט רחוק"
+  "id": "z43eGEKzmBIdD9s6WTOv",
+  "word": "עיפרון"
  },
  {
-  "id": "z9WSmlM381HxcGrn37lp",
-  "word": "דלי וכף"
+  "id": "z9KWjD6R4hfUehp5T4GT",
+  "word": "טירה"
  },
  {
   "id": "zFlt3w3b8UzMzaSZHYop",
@@ -2413,7 +2025,7 @@
  },
  {
   "id": "zU8TGQi6MhPlwZ59vvv3",
-  "word": "כובע בוקרים"
+  "word": "קאובוי"
  },
  {
   "id": "zgEFZkUAUREFVOmiSMlE",
